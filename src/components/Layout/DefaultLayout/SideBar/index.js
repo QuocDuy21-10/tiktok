@@ -1,5 +1,12 @@
-function SideBar() {
-    return <h2>SideBar</h2>;
-}
+import classNames from 'classnames/bind';
+import styles from './Sidebar.module.scss';
 
-export default SideBar;
+const cx = classNames.bind(styles);
+function Sidebar() {
+    return (
+        <aside className={cx('wrapper')}>
+            <h2>SideBar</h2>
+        </aside>
+    );
+}
+export default Sidebar;
