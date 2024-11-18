@@ -1,0 +1,23 @@
+// Normalize CSS: Thư viện Reset CSS
+@import 'normalize.css';
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&display=swap');
+
+:root {
+    --primary: #fe2c55;
+}
+// Reset CSS
+* {
+    box-sizing: border-box;
+}
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    // Tối ưu hiện thị font chữ
+    text-rendering: optimizeSpeed;
+}

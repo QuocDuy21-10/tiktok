@@ -1,0 +1,9 @@
+// Suggest paths to source files in the project
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "~/*": ["src/*"]
+        }
+    }
+}
