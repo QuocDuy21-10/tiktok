@@ -5,6 +5,8 @@
 
 :root {
     --primary: #fe2c55;
+    --black: #000;
+    --text-color: #333;
     // Default layout
     --default-layout-header-height: 60px;
     --default-layout-width: 1150px;
@@ -25,4 +27,17 @@ body {
     line-height: 1.5;
     // Tối ưu hiện thị font chữ
     text-rendering: optimizeSpeed;
+    color: var(--text-color);
+}
+// Bất cứ thẻ nào có thuộc tính tabindex
+button,
+input,
+[tabindex] {
+    outline: none;
+    border: none;
+}
+
+a[href] {
+    color: var(--text-color);
+    text-decoration: none;
 }
