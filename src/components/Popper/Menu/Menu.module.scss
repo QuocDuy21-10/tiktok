@@ -5,10 +5,21 @@
     .menu-item {
         margin-left: 0;
     }
+    &::before {
+        content: '';
+        position: absolute;
+        border-width: 16px 26px;
+        border-style: solid;
+        border-color: transparent transparent var(--white) transparent;
+        right: 1px;
+        top: -22px;
+    }
 }
-
 .menu-popper {
     padding-bottom: 8px;
+}
+.menu-body {
+    overflow-y: auto;
 }
 // Menu items
 .menu-item {
@@ -28,6 +39,7 @@
 // Header menu
 .header {
     position: relative;
+    flex-shrink: 0;
     height: 50px;
     margin-top: -8px;
 }
