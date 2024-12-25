@@ -8,7 +8,6 @@ import {
     faLanguage,
     faCircleQuestion,
     faKeyboard,
-    faCloudUpload,
     faUser,
     faCoins,
     faGear,
@@ -24,6 +23,8 @@ import images from '~/assets/images';
 import styles from './Header.module.scss';
 import AccountItem from '~/components/AccountItem';
 import Menu from '~/components/Popper/Menu';
+import { UploadIcon } from '~/components/Icons';
+import Image from '~/components/Image';
 const cx = classNames.bind(styles);
 const MENU_ITEMS = [
     {
@@ -149,7 +150,7 @@ function Header() {
                                 placement="bottom"
                             >
                                 <button className={cx('action-btn')}>
-                                    <FontAwesomeIcon icon={faCloudUpload} />
+                                    <UploadIcon />
                                 </button>
                             </Tippy>
                         </>
@@ -166,10 +167,11 @@ function Header() {
                         onchange={handleMenuChange}
                     >
                         {currentUser ? (
-                            <img
+                            <Image
                                 className={cx('user-avatar')}
-                                src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/5c73398bcd5fc165eef11b467b1d979e~c5_300x300.webp?lk3s=a5d48078&nonce=13330&refresh_token=dcc906d67ff360bc102e8f783e61c71c&x-expires=1732280400&x-signature=7h%2FX5IrgGHJHH0vUVQG7jPjlnrI%3D&shp=a5d48078&shcp=c1333099"
+                                src="https://p16-sign-sg.tiktokcdn.om/tos-alisg-avt-0068/5c73398bcd5fc165eef11b467b1d979e~c5_300x300.webp?lk3s=a5d48078&nonce=13330&refresh_token=dcc906d67ff360bc102e8f783e61c71c&x-expires=1732280400&x-signature=7h%2FX5IrgGHJHH0vUVQG7jPjlnrI%3D&shp=a5d48078&shcp=c1333099"
                                 alt="Đinh Quốc Duy"
+                                // fallback="https://png.pngtree.com/png-vector/20240801/ourlarge/pngtree-round-shape-error-or-exclamation-icon-png-image_13329477.png"
                             />
                         ) : (
                             <button className={cx('more-btn')}>
