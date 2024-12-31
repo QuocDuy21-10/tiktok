@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 export const UploadIcon = ({
     width = '3.2rem',
     height = '3.2rem',
@@ -217,3 +218,9 @@ export const LogoutIcon = ({ width = '2rem', height = '2rem', className }) => (
         ></path>
     </svg>
 );
+
+UploadIcon.propTypes = {
+    width: PropTypes.string,
+    height: PropTypes.string,
+    className: PropTypes.string,
+};

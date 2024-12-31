@@ -1,5 +1,6 @@
 import { useState, forwardRef } from 'react';
 import images from '~/assets/images';
+import PropTypes from 'prop-types';
 import styles from './Image.module.scss';
 import classNames from 'classnames';
 const Image = forwardRef(
@@ -31,5 +32,12 @@ const Image = forwardRef(
         );
     },
 );
+
+Image.propTypes = {
+    className: PropTypes.string,
+    src: PropTypes.string.isRequired,
+    fallback: PropTypes.string,
+    alt: PropTypes.string,
+};
 
 export default Image;
