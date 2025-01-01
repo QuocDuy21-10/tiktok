@@ -16,7 +16,7 @@ function Search() {
     // Two way binding cho input
     const [searchValue, setSearchValue] = useState('');
     const [searchResult, setSearchResult] = useState([]);
-    const [showResult, setShowResult] = useState(true);
+    const [showResult, setShowResult] = useState(false);
     const [loading, setLoading] = useState(false);
     //1: Định nghĩa hàm debounce: delay 500ms khi gõ để search
     // Lần 1: ''
@@ -62,7 +62,6 @@ function Search() {
                             {searchResult.map((result) => (
                                 <AccountItem key={result.id} data={result} />
                             ))}
-                            <AccountItem />
                         </PopperWrapper>
                     </div>
                 )}

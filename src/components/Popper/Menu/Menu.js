@@ -39,6 +39,28 @@ function Menu({
             );
         });
     };
+    const handleBack = () => {
+        setHistory((prev) => prev.slice(0, prev.length - 1));
+    };
+    const renderResult = (attrs) => (
+        <div className={cx('menu-list')} tabIndex="-1" {...attrs}>
+            <PopperWrapper className={cx('menu-popper')}>
+                {/* Nó có từ 2 cái item trong mảng data trở lên */}
+                {history.length > 1 && (
+                    <Header
+                        title={current.title}
+                        // Xoá bỏ phần tử cuối thì lùi về 1 cấp
+                        onBack={handleBack}
+                    />
+                )}
+                <div className={cx('menu-body')}>{renderItems()}</div>
+            </PopperWrapper>
+        </div>
+    );
+    // Khi ẩn menu đi thì mặc định menu về cấp 1
+    const handleResetMenu = () => {
+        setHistory((prev) => prev.slice(0, 1));
+    };
     return (
         <Tippy
             interactive
@@ -46,27 +68,9 @@ function Menu({
             offset={[12, 8]}
             hideOnClick={hideOnClick}
             placement="bottom-end"
-            render={(attrs) => (
-                <div className={cx('menu-list')} tabIndex="-1" {...attrs}>
-                    <PopperWrapper className={cx('menu-popper')}>
-                        {/* Nó có từ 2 cái item trong mảng data trở lên */}
-                        {history.length > 1 && (
-                            <Header
-                                title={current.title}
-                                // Xoá bỏ phần tử cuối thì lùi về 1 cấp
-                                onBack={() => {
-                                    setHistory((prev) =>
-                                        prev.slice(0, prev.length - 1),
-                                    );
-                                }}
-                            />
-                        )}
-                        <div className={cx('menu-body')}>{renderItems()}</div>
-                    </PopperWrapper>
-                </div>
-            )}
+            render={renderResult}
             // Khi ẩn menu đi thì mặc định menu về cấp 1
-            onHide={() => setHistory((prev) => prev.slice(0, 1))}
+            onHide={handleResetMenu}
         >
             {children}
         </Tippy>

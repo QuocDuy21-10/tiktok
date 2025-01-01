@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import Image from '~/components/Image';
 const cx = classNames.bind(styles);
 function AccountItem({ data = {} }) {
+    if (!data) return null; // Không render gì nếu data không tồn tại
     const { avatar = '', full_name = '', tick = false, nickname = '' } = data;
     return (
         <Link to={`/@${nickname}`} className={cx('wrapper')}>
@@ -27,6 +28,6 @@ function AccountItem({ data = {} }) {
     );
 }
 AccountItem.propTypes = {
-    data: PropTypes.object.isRequired,
+    data: PropTypes.node.isRequired,
 };
 export default AccountItem;
