@@ -1,14 +1,13 @@
-import * as httpRequest from '~/utils/httpRequest';
-export const search = async (q, type = 'less') => {
-    try {
-        const res = await httpRequest.get(`users/search`, {
-            params: {
-                q,
-                type,
-            },
-        });
-        return res.data;
-    } catch (error) {
-        console.log(error);
-    }
+import { httpRequest } from '~/utils';
+
+const path = 'users/search';
+
+export const search = async (keyword, type = 'less') => {
+    const dataResponse = await httpRequest.get(path, {
+        params: {
+            q: keyword,
+            type,
+        },
+    });
+    return dataResponse.data;
 };

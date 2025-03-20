@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 function useDebounce(value, delay) {
     const [debouncedValue, setDebouncedValue] = useState(value);
     useEffect(() => {
-        const handler = setTimeout(() => {
+        const setTime = setTimeout(() => {
             setDebouncedValue(value);
         }, delay);
         return () => {
-            clearTimeout(handler);
+            clearTimeout(setTime);
         };
     }, [value, delay]);
     return debouncedValue;

@@ -1,24 +1,20 @@
-import config from '~/config';
+import configs from '~/configs';
 
 // Layouts
 import { HeaderOnly } from '~/layouts';
 // Pages
-import Home from '~/pages/Home';
-import Following from '~/pages/Following';
-import Profile from '~/pages/Profile';
-import Upload from '~/pages/Upload';
-import Search from '~/layouts/components/Search';
-import Live from '~/pages/Live';
+import { Home, Following, Upload, Profile, Live } from '~/pages';
+import Search from '~/layouts/layoutComponents/Header/Search';
 
 // Đưa cấu hình routes ra ngoài: để dễ quản lý
 //1. publicRoutes: Dùng cho router ko đăng nhập vẫn xem đc
 const publicRoutes = [
-    { path: config.routes.home, component: Home },
-    { path: config.routes.following, component: Following },
-    { path: config.routes.live, component: Live },
-    { path: config.routes.profile, component: Profile },
-    { path: config.routes.upload, component: Upload, layout: HeaderOnly },
-    { path: config.routes.search, component: Search, layout: null },
+    { path: configs.routes.home, component: Home },
+    { path: configs.routes.following, component: Following },
+    { path: configs.routes.live, component: Live },
+    { path: configs.routes.profile, component: Profile },
+    { path: configs.routes.upload, component: Upload, layout: HeaderOnly },
+    { path: configs.routes.search, component: Search, layout: null },
 ];
 //2.privateRoutes: Phải đăng nhập mới vào đc
 const privateRoutes = [];

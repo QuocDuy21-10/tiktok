@@ -1,5 +1,5 @@
 function Live() {
-    return <h1>Live Page</h1>;
+    return <h1>Coming soon...</h1>;
 }
 
 export default Live;

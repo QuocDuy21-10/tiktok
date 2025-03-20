@@ -6,30 +6,33 @@ const cx = classNames.bind(styles);
 // to : link nội bộ
 // href: link ngoại bộ
 function Button({
-    to,
-    href,
+    children,
     primary = false,
+    color = false,
     outline = false,
+    rounded = false,
+    xsmall = false,
     small = false,
     large = false,
-    disabled = false,
-    text = false,
-    rounded = false,
-    children,
-    className,
+    disable = false,
+    to,
+    href,
     leftIcon,
     rightIcon,
-    onClick,
-    ...passProps
+    className,
+    iconClassName,
+    textClassName,
+    ...props
 }) {
-    let Comp = 'button';
-    const props = {
-        onClick,
-        ...passProps,
+    let Component = 'button';
+    const btnProps = {
+        href,
+        to,
+        ...props,
     };
 
     // Remove event listeners when button is disabled
-    if (disabled) {
+    if (disable) {
         Object.keys(props).forEach((key) => {
             if (key.startsWith('on') && typeof props[key] === 'function') {
                 delete props[key];
@@ -37,49 +40,59 @@ function Button({
         });
     }
 
-    if (to) {
-        props.to = to;
-        Comp = Link; // Sử dụng react-router-dom Link
-    } else if (href) {
-        props.href = href;
-        Comp = 'a'; // Sử dụng thẻ <a> cho liên kết bên ngoài
+    if (href) {
+        Component = 'a';
+    } else if (to) {
+        Component = Link;
     }
 
-    const classes = cx('wrapper', {
-        primary: primary,
-        // Cú pháp ES6
+    const classNames = cx('btn', {
+        // btn type
+        primary,
+        color,
         outline,
+        rounded,
+        // btn size
+        xsmall,
         small,
         large,
-        text,
-        disabled,
-        rounded,
+        // disable style
+        disable,
         [className]: className,
     });
-
+    const iconClassNames = cx('icon', {
+        [iconClassName]: iconClassName,
+    });
+    const textClassNames = cx('text', {
+        [textClassName]: textClassName,
+    });
     return (
-        <Comp className={classes} {...props}>
-            {leftIcon && <span className={cx('icon')}>{leftIcon}</span>}
-            <span className={cx('title')}>{children}</span>{' '}
+        <Component className={classNames} {...btnProps}>
+            {leftIcon && (
+                <span className={cx('iconClassNames')}>{leftIcon}</span>
+            )}
+            <span className={textClassNames}>{children}</span>
             {/* Hiển thị nội dung */}
-            {rightIcon && <span className={cx('icon')}>{rightIcon}</span>}
-        </Comp>
+            {rightIcon && (
+                <span className={cx('iconClassNames')}>{rightIcon}</span>
+            )}
+        </Component>
     );
 }
 Button.propTypes = {
     children: PropTypes.node.isRequired,
-    to: PropTypes.string,
-    href: PropTypes.string,
     primary: PropTypes.bool,
+    color: PropTypes.bool,
     outline: PropTypes.bool,
+    rounded: PropTypes.bool,
     small: PropTypes.bool,
     large: PropTypes.bool,
-    disabled: PropTypes.bool,
-    text: PropTypes.bool,
-    rounded: PropTypes.bool,
-    className: PropTypes.string,
+    href: PropTypes.string,
+    to: PropTypes.string,
     leftIcon: PropTypes.node,
     rightIcon: PropTypes.node,
-    onClick: PropTypes.func,
+    disable: PropTypes.bool,
+    className: PropTypes.string,
+    iconClassName: PropTypes.string,
 };
 export default Button;
