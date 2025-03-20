@@ -17,12 +17,12 @@ function MenuPopper({
     handleClickMenu,
     customsTippy = {},
 }) {
-    const [menuItems, setMenuItems] = useState([{ data: items }]);
+    const [menuList, setMenuList] = useState([{ data: items }]);
 
     useEffect(() => {
         if (items.length === 0) return;
 
-        setMenuItems([{ data: items }]);
+        setMenuList([{ data: items }]);
     }, [items]);
 
     const getLastItem = (items) => {
@@ -32,13 +32,13 @@ function MenuPopper({
 
     // Handle when click item had sub menu
     const handleGoMenuChildren = (childrenItem) => {
-        return setMenuItems([...menuItems, childrenItem]);
+        return setMenuList([...menuList, childrenItem]);
     };
 
     const handleBackMenuChildren = () => {
-        const newMenuItems = [...menuItems];
+        const newMenuItems = [...menuList];
         newMenuItems.pop();
-        return setMenuItems(newMenuItems);
+        return setMenuList(newMenuItems);
     };
 
     const renderMenu = (attrs) => (
@@ -46,10 +46,10 @@ function MenuPopper({
             <div className={cx('arrow-popper')} data-popper-arrow />
             <PopperWrapper
                 className={cx('menu-list', {
-                    'sub-menu-list': menuItems.length > 1,
+                    'sub-menu-list': menuList.length > 1,
                 })}
             >
-                {menuItems.length > 1 && (
+                {menuList.length > 1 && (
                     <MenuHeader
                         title={menuTitle}
                         onBack={handleBackMenuChildren}
@@ -64,35 +64,37 @@ function MenuPopper({
 
     // Render menu item
     const renderMenuItems = () => {
-        if (currentItems.data.length >= 15) {
-            document.body.classList.add('hidden');
+        const bodyClassList = document.body.classList;
+        if (currentMenu.data.length >= 15) {
+            bodyClassList.add('hidden');
         } else {
-            document.body.classList.remove('hidden');
+            const isModalActive = bodyClassList.contains('modal');
+            isModalActive || bodyClassList.remove('hidden');
         }
 
-        return currentItems.data.map((item, index) => {
-            const haveChildren = !!item.children;
+        return currentMenu.data.map((menuItem, index) => {
+            const haveChildren = !!menuItem.children;
 
             const handleClick = () => {
                 haveChildren
-                    ? handleGoMenuChildren(item.children)
-                    : handleClickMenu(item);
+                    ? handleGoMenuChildren(menuItem.children)
+                    : handleClickMenu(menuItem);
             };
 
             return (
                 <MenuItem
                     key={index}
-                    menuInfo={item}
+                    menuInfo={menuItem}
                     onClick={handleClick}
-                    isSubMenu={menuItems.length > 1}
+                    isSubMenu={menuList.length > 1}
                 />
             );
         });
     };
 
     // Get data of last element in items array
-    const currentItems = getLastItem(menuItems);
-    const menuTitle = currentItems.title;
+    const currentMenu = getLastItem(menuList);
+    const menuTitle = currentMenu.title;
 
     return (
         <TippyHeadless
@@ -104,7 +106,7 @@ function MenuPopper({
             delay={[0, 700]}
             hideOnClick={false}
             onHidden={() => {
-                setMenuItems([menuItems[0]]);
+                setMenuList([menuList[0]]);
             }}
             {...customsTippy}
         >

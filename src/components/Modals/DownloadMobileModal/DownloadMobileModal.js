@@ -4,9 +4,9 @@ import classNames from 'classnames/bind';
 import PropTypes from 'prop-types';
 import styles from './DownloadMobileModal.module.scss';
 import ModalWrapper from '../ModalWrapper';
-import assetImages from '~/assets/images';
-import SvgIcon from '~/components/SvgIcon';
-import { iconCloseX } from '~/components/SvgIcon/iconsRepo';
+import { assetImages } from '~/assets/images';
+import SvgIcon from '~/components/SvgIcons';
+import { iconCloseX } from '~/components/SvgIcons/IconsRepo';
 
 const cx = classNames.bind(styles);
 

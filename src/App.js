@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
 // Tải cơ chế router
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { publicRoutes } from '~/routes';
 import { DefaultLayout } from '~/layouts';
 function App() {
     return (
-        <Router>
+        <HashRouter>
             <div className="App">
                 <Routes>
                     {publicRoutes.map((route, index) => {
@@ -32,7 +32,7 @@ function App() {
                     })}
                 </Routes>
             </div>
-        </Router>
+        </HashRouter>
     );
 }
 
