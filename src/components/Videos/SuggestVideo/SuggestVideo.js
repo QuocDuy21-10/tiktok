@@ -25,8 +25,7 @@ const cx = classNames.bind(styles);
 
 const SuggestVideo = forwardRef(({ videoId, videoInfo, isInView }, REF) => {
     // Get Modal context value
-    const { LoginModalShow } = useContext(ModalContextKey);
-
+    const { loginModalShow } = useContext(ModalContextKey);
     const currentUser = false;
 
     // Get data from video info
@@ -84,7 +83,7 @@ const SuggestVideo = forwardRef(({ videoId, videoInfo, isInView }, REF) => {
                     <Button
                         outline
                         className={cx('follow-btn')}
-                        onClick={!currentUser ? LoginModalShow : null}
+                        onClick={!currentUser ? loginModalShow : null}
                     >
                         Follow
                     </Button>
@@ -121,7 +120,7 @@ const SuggestVideo = forwardRef(({ videoId, videoInfo, isInView }, REF) => {
                         <label className={cx('interactive-item')}>
                             <button
                                 className={cx('item-icon')}
-                                onClick={!currentUser ? LoginModalShow : null}
+                                onClick={!currentUser ? loginModalShow : null}
                             >
                                 <SvgIcon icon={iconHeart} />
                             </button>
@@ -132,7 +131,7 @@ const SuggestVideo = forwardRef(({ videoId, videoInfo, isInView }, REF) => {
                         <label className={cx('interactive-item')}>
                             <button
                                 className={cx('item-icon')}
-                                onClick={!currentUser ? LoginModalShow : null}
+                                onClick={!currentUser ? loginModalShow : null}
                             >
                                 <SvgIcon icon={iconComment} />
                             </button>

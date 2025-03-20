@@ -11,7 +11,7 @@ import {
     iconCloseX,
 } from '~/components/SvgIcons/IconsRepo';
 import Button from '~/components/Button';
-import { loginModalData, registerModalData } from '~/configs/modals';
+import { loginModalData, registerModalData } from '~/temp/data/modals';
 
 const cx = classNames.bind(styles);
 

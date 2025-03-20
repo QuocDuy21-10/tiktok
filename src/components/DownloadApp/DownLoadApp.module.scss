@@ -26,6 +26,9 @@
     transition: transform 0.3s cubic-bezier(0.4, 0.14, 0.3, 1) 0s;
     transform: scale(0);
 }
+.main-download-btn {
+    background-color: var(--white-color-3);
+}
 
 .download-for {
     width: 384px;
@@ -56,6 +59,7 @@
         right: 8px;
         top: 8px;
         background-color: transparent;
+        color: var(--text-primary-color);
         padding: 8px;
         cursor: pointer;
     }
@@ -84,7 +88,7 @@
     height: 32px;
     border-radius: 50%;
     background-color: var(--primary-color);
-    color: var(--white-color);
+    color: white;
     cursor: pointer;
 
     &:hover {

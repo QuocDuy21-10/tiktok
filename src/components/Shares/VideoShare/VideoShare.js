@@ -9,13 +9,14 @@ import Button from '~/components/Button';
 import configs from '~/configs';
 import SvgIcon from '~/components/SvgIcons';
 import { iconArrowToBot } from '~/components/SvgIcons/IconsRepo';
+import dataTemp from '~/temp/data';
 
 const cx = classNames.bind(styles);
 
 function VideoShare({ children }) {
     const [showFullList, setShowFullList] = useState(false);
 
-    const shareList = configs.shares;
+    const shareList = dataTemp.shares;
 
     const currentList = showFullList ? shareList : shareList.slice(0, 5);
 

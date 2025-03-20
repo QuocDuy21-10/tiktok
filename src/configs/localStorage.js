@@ -1,4 +1,6 @@
-const localStorage = {
-    key: 'TIKTOK_CLONE_STORAGE',
+const localStorageKey = {
+    app: 'APP',
+    videoControl: 'VIDEO-CONTROL',
 };
-export default localStorage;
+
+export default localStorageKey;

@@ -3,10 +3,15 @@ import styles from './Forms.module.scss';
 import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
 import { iconFollow, iconScanQR } from '~/components/SvgIcons/IconsRepo';
+import useLocalStorage from '~/hooks/useLocalStorage';
+import configs from '~/configs';
 
 const cx = classNames.bind(styles);
 
 function LoginWithQR() {
+    const appStorageKey = configs.localStorage.app;
+    const [dataAppStorage] = useLocalStorage(appStorageKey);
+
     return (
         <div className={cx('LoginQR-container')}>
             <div className={cx('left-space')}>
@@ -29,7 +34,14 @@ function LoginWithQR() {
                 </div>
             </div>
             <div className={cx('right-space')}>
-                <img src={assetImages.loginWithQRGuide} alt="Guide" />
+                <img
+                    src={
+                        dataAppStorage.theme === 'dark'
+                            ? assetImages.loginWithQRGuideDark
+                            : assetImages.loginWithQRGuide
+                    }
+                    alt="Guide"
+                />
             </div>
         </div>
     );

@@ -5,9 +5,10 @@ import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 
 import styles from './Header.module.scss';
-import { assetImages } from '~/assets/images';
+// import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
 import {
+    iconLogo,
     iconMessage,
     iconPlane,
     iconPlus,
@@ -19,24 +20,25 @@ import Img from '~/components/Img';
 import Search from './Search';
 import configs from '~/configs';
 import { ModalContextKey } from '~/contexts/ModalContext';
+import dataTemp from '~/temp/data';
 const cx = classNames.bind(styles);
 
 function Header() {
-    const { LoginModalShow, KeyboardModalShow } = useContext(ModalContextKey);
+    const { loginModalShow, keyboardModalShow } = useContext(ModalContextKey);
     let currentUser = false;
 
     const menuInfo = currentUser
-        ? configs.menus.PRIVATE_MENU
-        : configs.menus.PUBLIC_MENU;
+        ? dataTemp.menus.PRIVATE_MENU
+        : dataTemp.menus.PUBLIC_MENU;
 
     // Handle Menu
     const handleDefaultClickMenu = (itemInfo) => {
         switch (itemInfo.type) {
             case 'keyboard-modal':
-                KeyboardModalShow();
+                keyboardModalShow();
                 break;
             default:
-                console.log(itemInfo);
+                // console.log(itemInfo);
                 break;
         }
     };
@@ -47,7 +49,7 @@ function Header() {
                 {/* Logo container */}
                 <div className={cx('logo')}>
                     <Link to={configs.routes.home}>
-                        <img src={assetImages.logo} alt="Tiktok" />
+                        <SvgIcon icon={iconLogo} />
                     </Link>
                 </div>
 
@@ -60,7 +62,7 @@ function Header() {
                         to={currentUser ? configs.routes.upload : null}
                         primary
                         leftIcon={<SvgIcon icon={iconPlus} size={20} />}
-                        onClick={!currentUser ? LoginModalShow : null}
+                        onClick={!currentUser ? loginModalShow : null}
                     >
                         Tải lên
                     </Button>
@@ -86,7 +88,7 @@ function Header() {
                         </>
                     ) : (
                         <>
-                            <Button color onClick={LoginModalShow}>
+                            <Button color onClick={loginModalShow}>
                                 Đăng nhập
                             </Button>
                         </>

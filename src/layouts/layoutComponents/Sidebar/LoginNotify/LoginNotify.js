@@ -8,7 +8,7 @@ import { ModalContextKey } from '~/contexts/ModalContext';
 const cx = classNames.bind(styles);
 
 function LoginNotify() {
-    const { LoginModalShow } = useContext(ModalContextKey);
+    const { loginModalShow } = useContext(ModalContextKey);
     const currentUser = false;
     return (
         <BorderTopContainer className={cx('login-notify')}>
@@ -19,7 +19,7 @@ function LoginNotify() {
                 outline
                 large
                 className={cx('login-btn')}
-                onClick={!currentUser ? LoginModalShow : null}
+                onClick={!currentUser ? loginModalShow : null}
             >
                 Đăng nhập
             </Button>

@@ -31,7 +31,7 @@ const SuggestVideoControl = forwardRef(
             videoWidth - videoHeight < 0 ? 'vertical' : 'horizontal';
 
         // Get data from the context
-        const { volumeState, mutedState, inViewArr } =
+        const { volumeState, mutedState, inViewArrState } =
             useContext(VideoContextKey);
 
         // STATE
@@ -42,6 +42,7 @@ const SuggestVideoControl = forwardRef(
 
         const [volume, setVolume] = volumeState;
         const [muted, setMuted] = mutedState;
+        const [inViewArr, setInViewArr] = inViewArrState;
 
         // REF
         const videoRef = useRef(null);
@@ -79,17 +80,16 @@ const SuggestVideoControl = forwardRef(
         // eslint-disable-next-line react-hooks/exhaustive-deps
         useEffect(() => {
             if (isInView && !userInteracting) {
-                const active = inViewArr.findIndex((inView) => inView === true);
+                const active = inViewArr[0].findIndex(
+                    (inView) => inView === true,
+                );
                 videoId === active ? setPlaying(true) : handleResetVideo();
             }
         });
 
         const updateInViewArr = () => {
-            inViewArr[videoId] = isInView;
-
-            // Used setVolume to trigger a re-render of the home component, which will help other video elements update the new value of the inViewArr array.
-            // The value passed to setVolume is a small decimal number, so it will not affect the user's audio experience.
-            setVolume(volume + 0.000001);
+            inViewArr[0][videoId] = isInView;
+            setInViewArr([...inViewArr]);
         };
 
         const handleTogglePlayBtn = () => {
