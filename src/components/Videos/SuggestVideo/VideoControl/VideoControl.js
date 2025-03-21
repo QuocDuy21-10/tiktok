@@ -31,7 +31,7 @@ function VideoControl({ videoId, videoInfo }) {
         videoWidth - videoHeight < 0 ? 'vertical' : 'horizontal';
 
     // Get data from the context
-    const { volumeState, mutedState, inViewArrState } =
+    const { volumeState, mutedState, inViewArrState, priorityVideoState } =
         useContext(VideoContextKey);
 
     // STATE
@@ -43,6 +43,7 @@ function VideoControl({ videoId, videoInfo }) {
     const [volume, setVolume] = volumeState;
     const [muted, setMuted] = mutedState;
     const [inViewArr, setInViewArr] = inViewArrState;
+    const [priorityVideo, setPriorityVideo] = priorityVideoState;
     // INVIEW STATE
     const [inViewRef, isInView] = useInView({ threshold: 0.5 });
 
@@ -77,22 +78,19 @@ function VideoControl({ videoId, videoInfo }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isInView]);
     useEffect(() => {
-        if (userInteracting) {
+        userInteracting &&
             window.addEventListener('scroll', handleRemoveInteractive);
-        }
 
         return () => {
-            if (userInteracting) {
+            userInteracting &&
                 window.removeEventListener('scroll', handleRemoveInteractive);
-            }
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [userInteracting]);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
-        const idActive = inViewArr[1];
-        if (idActive !== -1 && videoId !== idActive) {
+        if (priorityVideo !== -1 && videoId !== priorityVideo) {
             playing && handleResetVideo();
             return;
         }
@@ -113,19 +111,31 @@ function VideoControl({ videoId, videoInfo }) {
     const handleTogglePlayBtn = () => {
         setPlaying(!playing);
         setUserInteracting(true);
+        // Click play btn when video is stoping
         if (!playing) {
-            inViewArr[1] = videoId;
-            setInViewArr([...inViewArr]);
+            setPriorityVideo(videoId);
         }
     };
 
     const handleRemoveInteractive = () => {
-        const activeId = inViewArr[0].findIndex((obj) => obj.inView === true);
-        if (videoId !== activeId) {
-            handleResetVideo();
-        }
-        inViewArr[1] = -1;
-        setInViewArr([...inViewArr]);
+        setTimeout(() => {
+            const activeId = findFirstInViewId();
+
+            videoId !== activeId
+                ? handleResetVideo()
+                : setUserInteracting(false);
+
+            setPriorityVideo(-1);
+        }, 250);
+
+        // remove this event right after first run
+        window.removeEventListener('scroll', handleRemoveInteractive);
+    };
+    const findFirstInViewId = () => {
+        const firstInViewId = inViewArr[0].findIndex(
+            (obj) => obj.inView === true,
+        );
+        return firstInViewId;
     };
 
     const handleVolumeBtn = () => {

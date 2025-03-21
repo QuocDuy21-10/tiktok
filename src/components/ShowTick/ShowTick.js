@@ -5,10 +5,12 @@ import SvgIcon from '~/components/SvgIcons';
 import { iconTick } from '~/components/SvgIcons/IconsRepo';
 
 const cx = classNames.bind(styles);
-function ShowTick({ tick }) {
-    return tick && <SvgIcon icon={iconTick} className={cx('icon')} />;
+function ShowTick({ tick = false, size }) {
+    return (
+        tick && <SvgIcon className={cx('tick')} icon={iconTick} size={size} />
+    );
 }
 ShowTick.propTypes = {
-    tick: PropTypes.bool.isRequired,
+    tick: PropTypes.bool,
 };
 export default ShowTick;

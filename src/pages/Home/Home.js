@@ -4,9 +4,10 @@ import classNames from 'classnames/bind';
 
 import styles from './Home.module.scss';
 import SuggestVideo from '~/components/Videos/SuggestVideo';
-import { videoService } from '~/services';
+import HomeAccountLoading from '~/components/Loadings/HomeAccountLoading';
 import TiktokLoading from '~/components/TiktokLoading';
 import SvgIcon from '~/components/SvgIcons';
+import { videoService } from '~/services';
 
 const cx = classNames.bind(styles);
 
@@ -62,10 +63,14 @@ function Home() {
                     inView && setPage(handleRandomPage(1, 10))
                 }
             >
-                <SvgIcon
-                    className={cx('auto-load-more')}
-                    icon={<TiktokLoading />}
-                />
+                {videoList.length === 0 ? (
+                    <HomeAccountLoading />
+                ) : (
+                    <SvgIcon
+                        className={cx('auto-load-more')}
+                        icon={<TiktokLoading />}
+                    />
+                )}
             </InView>
         </div>
     );

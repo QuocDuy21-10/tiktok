@@ -5,7 +5,7 @@ import BorderTopContainer from '~/components/BoderTopContainer';
 import Button from '~/components/Button';
 import SvgIcon from '~/components/SvgIcons';
 import { iconTag, iconMusic } from '~/components/SvgIcons/IconsRepo';
-import LineLoading from '~/components/Loading/LineLoading';
+import LineLoading from '~/components/Loadings/LineLoading';
 
 const cx = classNames.bind(styles);
 
