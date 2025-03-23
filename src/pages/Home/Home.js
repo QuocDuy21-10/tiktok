@@ -5,7 +5,7 @@ import classNames from 'classnames/bind';
 import styles from './Home.module.scss';
 import SuggestVideo from '~/components/Videos/SuggestVideo';
 import HomeAccountLoading from '~/components/Loadings/HomeAccountLoading';
-import TiktokLoading from '~/components/TiktokLoading';
+import TiktokLoading from '~/components/Loadings/TiktokLoading';
 import SvgIcon from '~/components/SvgIcons';
 import { videoService } from '~/services';
 

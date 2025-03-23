@@ -126,7 +126,7 @@
 }
 
 .bio-info {
-    line-height: 22px;
+    line-height: var(--primary-line-height);
     margin-top: 10px;
     margin-bottom: 5px;
 }
@@ -134,7 +134,7 @@
 .website-info {
     display: inline-flex;
     align-items: center;
-    line-height: 22px;
+    line-height: var(--primary-line-height);
     font-weight: 600;
 
     .icon {

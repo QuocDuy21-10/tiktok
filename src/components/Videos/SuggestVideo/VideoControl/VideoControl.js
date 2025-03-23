@@ -11,7 +11,7 @@ import {
     iconPlayVideo,
     iconVolume,
 } from '~/components/SvgIcons/IconsRepo';
-import TiktokLoading from '~/components/TiktokLoading';
+import TiktokLoading from '~/components/Loadings/TiktokLoading';
 import styles from './VideoControl.module.scss';
 import { VideoContextKey } from '~/contexts/VideoContext';
 
@@ -206,7 +206,7 @@ function VideoControl({ videoId, videoInfo }) {
             {loading && playing && (
                 <SvgIcon
                     className={cx('video-loading')}
-                    icon={<TiktokLoading small />}
+                    icon={<TiktokLoading medium />}
                 />
             )}
             <img

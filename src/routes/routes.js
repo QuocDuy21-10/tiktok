@@ -3,7 +3,7 @@ import configs from '~/configs';
 // Layouts
 import { FullSpace, FollowingLayout } from '~/layouts';
 // Pages
-import { Home, Following, Upload, Profile, Live } from '~/pages';
+import { Home, Following, Upload, Profile, Live, SearchDetails } from '~/pages';
 import Search from '~/layouts/layoutComponents/Header/Search';
 
 // Đưa cấu hình routes ra ngoài: để dễ quản lý
@@ -19,6 +19,7 @@ const publicRoutes = [
     { path: configs.routes.profile, component: Profile, layout: FullSpace },
     { path: configs.routes.upload, component: Upload, layout: null },
     { path: configs.routes.search, component: Search, layout: null },
+    { path: configs.routes.search, component: SearchDetails },
 ];
 //2.privateRoutes: Phải đăng nhập mới vào đc
 const privateRoutes = [];
