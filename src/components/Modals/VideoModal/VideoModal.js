@@ -6,7 +6,7 @@ import 'tippy.js/dist/tippy.css';
 import Button from '~/components/Button';
 import Img from '~/components/Img';
 import ShowTick from '~/components/ShowTick';
-import SvgIcon from '~/components/SvgIcon';
+import SvgIcon from '~/components/SvgIcons';
 import {
     iconComment,
     iconEmbed,
@@ -17,7 +17,7 @@ import {
     iconShareMini,
     iconTwitter,
     iconWhatsApp,
-} from '~/components/SvgIcon/iconsRepo';
+} from '~/components/SvgIcons/IconsRepo';
 import styles from './VideoModal.module.scss';
 import SharePopper from '~/components/Shares/SharePopper';
 import dataTemp from '~/temp/data';

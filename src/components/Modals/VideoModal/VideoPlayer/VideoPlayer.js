@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames/bind';
 import styles from './VideoPlayer.module.scss';
 
-import SvgIcon from '~/components/SvgIcon';
+import SvgIcon from '~/components/SvgIcons';
 import {
     iconArrowToBot2,
     iconCloseX,
@@ -11,7 +11,7 @@ import {
     iconMute,
     iconPauseVideo,
     iconVolume,
-} from '~/components/SvgIcon/iconsRepo';
+} from '~/components/SvgIcons/IconsRepo';
 import TiktokLoading from '~/components/Loadings/TiktokLoading';
 
 const cx = classNames.bind(styles);

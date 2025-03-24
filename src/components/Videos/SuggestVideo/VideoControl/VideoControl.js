@@ -120,7 +120,7 @@ function VideoControl({ videoId, videoInfo }) {
             return;
         }
         if (isInView && !userInteracting) {
-            const activeId = inViewArr[0].findIndex(
+            const activeId = videoArray[0].findIndex(
                 (obj) => obj.inView === true,
             );
             videoId === activeId ? setPlaying(true) : handleResetVideo();
@@ -215,9 +215,9 @@ function VideoControl({ videoId, videoInfo }) {
             setVolumeOrigin: setVolume,
             setMutedOrigin: setMuted,
         };
+        setPropsVideoModal(propsVideoModal);
+        videoModalShow();
     };
-    setPropsVideoModal(propsVideoModal);
-    videoModalShow();
 
     return (
         <div className={cx('player-space', directionVideoClass)}>

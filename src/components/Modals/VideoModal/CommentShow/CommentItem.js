@@ -2,8 +2,8 @@ import classNames from 'classnames/bind';
 import { Link } from 'react-router-dom';
 import Img from '~/components/Img';
 import ShowTick from '~/components/ShowTick';
-import SvgIcon from '~/components/SvgIcon';
-import { iconHeartRegular } from '~/components/SvgIcon/iconsRepo';
+import SvgIcon from '~/components/SvgIcons';
+import { iconHeartRegular } from '~/components/SvgIcons/IconsRepo';
 import styles from './CommentShow.module.scss';
 import AccountPreview from '~/components/Items/AccountItem/AccountPreview';
 
