@@ -1,19 +1,32 @@
 import PropTypes from 'prop-types';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useContext } from 'react';
 import classNames from 'classnames/bind';
 
 import styles from './VideoPreview.module.scss';
+import { VideoModalContextKey } from '~/contexts/VideoModalContext';
 
 const cx = classNames.bind(styles);
 
 function VideoPreview({
     videoId,
-    thumbUrl,
-    videoUrl,
-    vertical = false,
     playIdState,
+    data,
+    modalActive = undefined,
     children,
 }) {
+    const {
+        thumb_url: thumbUrl,
+        file_url: videoUrl,
+        meta: {
+            video: { resolution_x: videoWidth, resolution_y: videoHeight },
+        },
+    } = data;
+    const verticalVideo = videoHeight / videoWidth > 1.32;
+
+    // State and ref
+    const { videoModalState, setPropsVideoModal } =
+        useContext(VideoModalContextKey);
+    const [, videoModalShow] = videoModalState;
     const [idPlay, setIdPlay] = playIdState;
     const videoRef = useRef();
 
@@ -33,13 +46,20 @@ function VideoPreview({
         videoRef.current.currentTime = 0;
         videoRef.current.pause();
     };
-
+    const handleOpenVideoModal = () => {
+        const propsVideoModal = {
+            index: videoId,
+            data: data,
+        };
+        setPropsVideoModal(propsVideoModal);
+        videoModalShow();
+    };
     return (
         <header className={cx('video-wrapper')} onMouseOver={handleHover}>
             <div
                 className={cx('inner-content', {
-                    vertical: vertical,
-                    horizontal: !vertical,
+                    vertical: verticalVideo,
+                    horizontal: !verticalVideo,
                 })}
             >
                 <img src={thumbUrl} alt="" />
@@ -49,6 +69,7 @@ function VideoPreview({
                     className={cx({ active: isPlaying })}
                     loop
                     muted
+                    onClick={modalActive && handleOpenVideoModal}
                 ></video>
             </div>
             {children}
@@ -58,10 +79,9 @@ function VideoPreview({
 
 VideoPreview.propTypes = {
     videoId: PropTypes.number,
-    thumbUrl: PropTypes.string,
-    videoUrl: PropTypes.string,
-    vertical: PropTypes.bool,
     playIdState: PropTypes.array,
+    data: PropTypes.object,
+    modalActive: PropTypes.bool,
     children: PropTypes.node,
 };
 

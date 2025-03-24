@@ -3,7 +3,7 @@ import styles from './Forms.module.scss';
 import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
 import { iconFollow, iconScanQR } from '~/components/SvgIcons/IconsRepo';
-import useLocalStorage from '~/hooks/useLocalStorage';
+import { useLocalStorage } from '~/hooks';
 import configs from '~/configs';
 
 const cx = classNames.bind(styles);

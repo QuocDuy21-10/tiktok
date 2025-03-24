@@ -2,11 +2,11 @@ import { useRef, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import classNames from 'classnames/bind';
 import styles from './SearchDetails.module.scss';
-import SvgIcon from '~/components/SvgIcon';
+import SvgIcon from '~/components/SvgIcons';
 import {
     iconArrowToBot2,
     iconErrorStyle,
-} from '~/components/SvgIcon/iconsRepo';
+} from '~/components/SvgIcons/IconsRepo';
 import SearchAccountLoading from '~/components/Loadings/SearchAccountLoading';
 import NotFoundNotify from '~/components/NotFound/NotFoundNotify';
 import TiktokLoading from '~/components/Loadings/TiktokLoading';

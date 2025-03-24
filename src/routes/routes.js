@@ -20,6 +20,7 @@ const publicRoutes = [
     { path: configs.routes.upload, component: Upload, layout: null },
     { path: configs.routes.search, component: Search, layout: null },
     { path: configs.routes.search, component: SearchDetails },
+    { path: configs.routes.notFound, component: Home },
 ];
 //2.privateRoutes: Phải đăng nhập mới vào đc
 const privateRoutes = [];

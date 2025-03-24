@@ -40,19 +40,8 @@ function SuggestFollow() {
                 first_name: firstName,
                 last_name: lastName,
                 tick,
-                popular_video: {
-                    thumb_url: thumbUrl,
-                    file_url: videoUrl,
-                    meta: {
-                        video: {
-                            resolution_x: videoWidth,
-                            resolution_y: videoHeight,
-                        },
-                    },
-                },
+                popular_video: popularVideo,
             } = userInfo;
-
-            const vertical = videoHeight / videoWidth > 1.32;
 
             return (
                 <div key={index} className={cx('suggest-item')}>
@@ -63,10 +52,8 @@ function SuggestFollow() {
                     >
                         <VideoPreview
                             videoId={index}
-                            thumbUrl={thumbUrl}
-                            videoUrl={videoUrl}
+                            data={popularVideo}
                             playIdState={[playId, setPlayId]}
-                            vertical={vertical}
                         >
                             <div className={cx('short-info')}>
                                 <Img

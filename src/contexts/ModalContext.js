@@ -1,5 +1,5 @@
 import { createContext, useRef } from 'react';
-import useModal from '~/hooks/useModal';
+import { useModal } from '~/hooks';
 import {
     LoginModal,
     KeyboardModal,

@@ -2,8 +2,8 @@ import classNames from 'classnames/bind';
 
 import styles from './NotFoundNotify.module.scss';
 import PropTypes from 'prop-types';
-import SvgIcon from '~/components/SvgIcon';
-import { iconBigUser } from '~/components/SvgIcon/iconsRepo';
+import SvgIcon from '~/components/SvgIcons';
+import { iconBigUser } from '~/components/SvgIcons/IconsRepo';
 
 const cx = classNames.bind(styles);
 
