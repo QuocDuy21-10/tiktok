@@ -7,13 +7,7 @@ import { VideoModalContextKey } from '~/contexts/VideoModalContext';
 
 const cx = classNames.bind(styles);
 
-function VideoPreview({
-    videoId,
-    playIdState,
-    data,
-    modalActive = undefined,
-    children,
-}) {
+function VideoPreview({ videoId, playIdState, data, modalActive = undefined, children }) {
     const {
         thumb_url: thumbUrl,
         file_url: videoUrl,
@@ -24,8 +18,7 @@ function VideoPreview({
     const verticalVideo = videoHeight / videoWidth > 1.32;
 
     // State and ref
-    const { videoModalState, setPropsVideoModal } =
-        useContext(VideoModalContextKey);
+    const { videoModalState, setPropsVideoModal } = useContext(VideoModalContextKey);
     const [, videoModalShow] = videoModalState;
     const [idPlay, setIdPlay] = playIdState;
     const videoRef = useRef();
@@ -33,7 +26,11 @@ function VideoPreview({
     const isPlaying = videoId === idPlay;
 
     useEffect(() => {
-        isPlaying ? videoRef.current.play() : handleResetVideo();
+        isPlaying
+            ? videoRef.current.play().catch((err) => {
+                  err.code !== 20 && console.error(err);
+              })
+            : handleResetVideo();
     });
 
     const handleHover = () => {

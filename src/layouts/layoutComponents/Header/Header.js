@@ -7,13 +7,7 @@ import 'tippy.js/dist/tippy.css';
 import styles from './Header.module.scss';
 // import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconLogo,
-    iconMessage,
-    iconPlane,
-    iconPlus,
-    iconSeeMore,
-} from '~/components/SvgIcons/IconsRepo';
+import { iconLogo, iconMessage, iconPlane, iconPlus, iconSeeMore } from '~/components/SvgIcons/IconsRepo';
 import Button from '~/components/Button';
 import { MenuPopper } from '~/components/Popper';
 import Img from '~/components/Img';
@@ -27,9 +21,7 @@ function Header() {
     const { loginModalShow, keyboardModalShow } = useContext(ModalContextKey);
     let currentUser = false;
 
-    const menuInfo = currentUser
-        ? dataTemp.menus.PRIVATE_MENU
-        : dataTemp.menus.PUBLIC_MENU;
+    const menuInfo = currentUser ? dataTemp.menus.PRIVATE_MENU : dataTemp.menus.PUBLIC_MENU;
 
     // Handle Menu
     const handleDefaultClickMenu = (itemInfo) => {
@@ -70,12 +62,7 @@ function Header() {
                     {currentUser ? (
                         <>
                             <Tippy content="Tin nhắn">
-                                <button
-                                    className={cx(
-                                        'user-action-icon',
-                                        'plane-icon',
-                                    )}
-                                >
+                                <button className={cx('user-action-icon', 'plane-icon')}>
                                     <SvgIcon icon={iconPlane} size={26} />
                                 </button>
                             </Tippy>
@@ -94,10 +81,7 @@ function Header() {
                         </>
                     )}
 
-                    <MenuPopper
-                        items={menuInfo}
-                        handleClickMenu={handleDefaultClickMenu}
-                    >
+                    <MenuPopper items={menuInfo} handleClickMenu={handleDefaultClickMenu}>
                         {currentUser ? (
                             <Img
                                 src="https://p16-sign-sg.tiktokcdn.com/aweme/720x720/tiktok-obj/6968378549614936066.jpeg?x-expires=1664776800&x-signature=F0fDoT9MjF4CTqrNRAXksYBPwIE%3D"

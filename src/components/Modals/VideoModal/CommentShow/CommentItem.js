@@ -1,5 +1,7 @@
 import classNames from 'classnames/bind';
+import { memo, useRef } from 'react';
 import { Link } from 'react-router-dom';
+
 import Img from '~/components/Img';
 import ShowTick from '~/components/ShowTick';
 import SvgIcon from '~/components/SvgIcons';
@@ -25,40 +27,46 @@ function CommentItem({ data, onCloseModal }) {
             bio,
         },
     } = data;
+    const wrapperRef = useRef();
 
     const createdAt = created_at.slice(0, 10);
-    return (
-        <div className={cx('comment-item')}>
-            <Link
-                to={'/@' + userName}
-                className={cx('avatar-wrapper')}
-                onClick={onCloseModal}
+
+    const AccPreview = ({ children, customs = {} }) => {
+        return (
+            <AccountPreview
+                avatarUrl={avatarUrl}
+                userName={userName}
+                fullName={`${firstName} ${lastName}`}
+                tick={tick}
+                followerCount={followersCount}
+                likeCount={userLikesCount}
+                bio={bio}
+                customTippy={{
+                    zIndex: 9,
+                    offset: [-50, 20],
+                    popperOptions: { modifiers: [{ name: 'flip', enabled: true }] },
+                    appendTo: undefined,
+                    ...customs,
+                }}
+                onCloseModal={onCloseModal}
             >
-                <Img
-                    className={cx('avatar')}
-                    src="https://files.fullstack.edu.vn/f8-tiktok/users/4031/6357e24771515.jpg"
-                />
+                {children}
+            </AccountPreview>
+        );
+    };
+    return (
+        <div className={cx('comment-item')} ref={wrapperRef}>
+            <Link to={'/@' + userName} className={cx('avatar-wrapper')} onClick={onCloseModal}>
+                <AccPreview customs={{ offset: [2, 4] }}>
+                    <Img className={cx('avatar')} src={avatarUrl} />
+                </AccPreview>
             </Link>
             <div className={cx('body')}>
-                <AccountPreview
-                    avatarUrl={avatarUrl}
-                    userName={userName}
-                    fullName={`${firstName} ${lastName}`}
-                    tick={tick}
-                    followerCount={followersCount}
-                    likeCount={userLikesCount}
-                    bio={bio}
-                    customTippy={{ zIndex: 1000001, offset: [-50, 20] }}
-                    onCloseModal={onCloseModal}
-                >
-                    <Link
-                        to={'/@' + userName}
-                        className={cx('fullname')}
-                        onClick={onCloseModal}
-                    >
+                <AccPreview>
+                    <Link to={'/@' + userName} className={cx('fullname')} onClick={onCloseModal}>
                         {`${firstName} ${lastName}`} <ShowTick tick={tick} />
                     </Link>
-                </AccountPreview>
+                </AccPreview>
                 <p className={cx('content')}>{comment}</p>
                 <p className={cx('other')}>
                     <span>{createdAt}</span>
@@ -72,4 +80,4 @@ function CommentItem({ data, onCloseModal }) {
         </div>
     );
 }
-export default CommentItem;
+export default memo(CommentItem);

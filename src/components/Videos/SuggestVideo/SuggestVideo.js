@@ -10,8 +10,7 @@ import { VideoModalContextKey } from '~/contexts/VideoModalContext';
 
 function SuggestVideo({ data = [] }) {
     // Get data of video modal from Context
-    const { propsVideoModal, setPropsVideoModal, videoModalState } =
-        useContext(VideoModalContextKey);
+    const { propsVideoModal, setPropsVideoModal, videoModalState } = useContext(VideoModalContextKey);
     const [isVideoModalShow] = videoModalState;
 
     // Local storage
@@ -44,6 +43,9 @@ function SuggestVideo({ data = [] }) {
     // Handle key down event
     useEffect(() => {
         const handleKeyUp = (e) => {
+            // if there is an open modal then do nothing
+            const isModalShow = document.body.classList.contains('modal');
+            if (isModalShow) return;
             e.preventDefault();
             const keyCode = e.keyCode;
 
@@ -71,12 +73,16 @@ function SuggestVideo({ data = [] }) {
             }
         };
         const handleKeyDown = (e) => {
+            // if there is an open modal then do nothing
+            const isModalShow = document.body.classList.contains('modal');
+            if (isModalShow) return;
             const keyCode = e.keyCode;
             const blackList = [40, 38, 32, 77];
             if (blackList.includes(keyCode)) {
                 e.preventDefault();
             }
         };
+
         window.addEventListener('keyup', handleKeyUp);
         window.addEventListener('keydown', handleKeyDown);
 
@@ -101,27 +107,18 @@ function SuggestVideo({ data = [] }) {
 
     // Function
     function handleScroll(type) {
-        const fisrtInViewId = videoArray.findIndex(
-            (inViewObj) => inViewObj.inView === true,
-        );
-        const currentVideoId =
-            priorityVideo !== -1 ? priorityVideo : fisrtInViewId;
+        const fisrtInViewId = videoArray.findIndex((inViewObj) => inViewObj.inView === true);
+        const currentVideoId = priorityVideo !== -1 ? priorityVideo : fisrtInViewId;
 
         if (currentVideoId === -1) {
             return;
         }
         const prevVideo = videoArray[currentVideoId - 1];
         const nextVideo = videoArray[currentVideoId + 1];
-
-        const optionsValue = {
-            block: 'start',
-            behavior: 'smooth',
-        };
-
         switch (type) {
             case 'up':
                 if (prevVideo) {
-                    prevVideo.wrapperIntoView(optionsValue);
+                    prevVideo.wrapperIntoView();
                     if (isVideoModalShow) {
                         const newProps = {
                             index: prevVideo.id,
@@ -134,7 +131,7 @@ function SuggestVideo({ data = [] }) {
 
             default:
                 if (nextVideo) {
-                    nextVideo.wrapperIntoView(optionsValue);
+                    nextVideo.wrapperIntoView();
                     if (isVideoModalShow) {
                         const newProps = {
                             index: nextVideo.id,
@@ -149,14 +146,7 @@ function SuggestVideo({ data = [] }) {
     return (
         <VideoContext value={contextValue}>
             {data.map((video, index) => {
-                return (
-                    <VideoItem
-                        key={index}
-                        videoArray={videoArray}
-                        videoInfo={video}
-                        videoId={index}
-                    />
-                );
+                return <VideoItem key={index} videoArray={videoArray} videoInfo={video} videoId={index} />;
             })}
         </VideoContext>
     );

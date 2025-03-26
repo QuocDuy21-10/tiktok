@@ -25,6 +25,7 @@ import CommentShow from './CommentShow/';
 import AccountPreview from '~/components/Items/AccountItem/AccountPreview';
 import VideoPlayer from './VideoPlayer';
 import { ModalContextKey } from '~/contexts/ModalContext';
+import HashtagFilter from '~/components/Filters/HashtagFilter';
 
 const cx = classNames.bind(styles);
 
@@ -91,18 +92,14 @@ function VideoModal(props) {
                                     }}
                                     onClick={handleClose}
                                 >
-                                    <Img
-                                        className={cx('avatar')}
-                                        src={avatarUrl}
-                                    />
+                                    <Img className={cx('avatar')} src={avatarUrl} />
 
                                     <div className={cx('body')}>
                                         <p className={cx('username')}>
                                             {userName} <ShowTick tick={tick} />
                                         </p>
                                         <p className={cx('fullname')}>
-                                            {firstName} {lastName} ·{' '}
-                                            {createdAt?.slice(0, 10)}
+                                            {firstName} {lastName} · {createdAt?.slice(0, 10)}
                                         </p>
                                     </div>
                                 </div>
@@ -118,9 +115,11 @@ function VideoModal(props) {
                         </Button>
                     </div>
 
-                    <p className={cx('description')}>{description}</p>
+                    <p className={cx('description')}>
+                        <HashtagFilter onCloseModal={handleClose}>{description}</HashtagFilter>
+                    </p>
                     <p className={cx('music')}>
-                        <SvgIcon style={{ marginRight: 8 }} icon={iconMusic} />
+                        <SvgIcon style={{ marginRight: 6 }} icon={iconMusic} />
                         {musicInfo || `Nhạc nền - ${firstName} ${lastName}`}
                     </p>
 
@@ -136,53 +135,35 @@ function VideoModal(props) {
                                 <p
                                     className={cx('count-item')}
                                     style={{ cursor: 'pointer' }}
-                                    onClick={
-                                        !currentUser ? loginModalShow : null
-                                    }
+                                    onClick={!currentUser ? loginModalShow : null}
                                 >
                                     <span className={cx('count-icon')}>
                                         <SvgIcon icon={iconHeart} />
                                     </span>
-                                    <strong className={cx('count-title')}>
-                                        {likesCount}
-                                    </strong>
+                                    <strong className={cx('count-title')}>{likesCount}</strong>
                                 </p>
 
                                 <p className={cx('count-item')}>
                                     <span className={cx('count-icon')}>
                                         <SvgIcon icon={iconComment} />
                                     </span>
-                                    <strong className={cx('count-title')}>
-                                        {commentsCount}
-                                    </strong>
+                                    <strong className={cx('count-title')}>{commentsCount}</strong>
                                 </p>
                             </div>
 
                             {/* Share */}
                             <div className={cx('shares-list')}>
-                                <Tippy
-                                    content="Nhúng"
-                                    zIndex={1000001}
-                                    offset={[0, 8]}
-                                >
+                                <Tippy content="Nhúng" zIndex={1000001} offset={[0, 8]}>
                                     <span className={cx('share-item')}>
                                         <SvgIcon icon={iconEmbed} />
                                     </span>
                                 </Tippy>
-                                <Tippy
-                                    content="Chia sẻ đến bạn bè"
-                                    zIndex={1000001}
-                                    offset={[0, 8]}
-                                >
+                                <Tippy content="Chia sẻ đến bạn bè" zIndex={1000001} offset={[0, 8]}>
                                     <span className={cx('share-item')}>
                                         <SvgIcon icon={iconPlaneShare} />
                                     </span>
                                 </Tippy>
-                                <Tippy
-                                    content="Chia sẻ với Facebook"
-                                    zIndex={1000001}
-                                    offset={[0, 8]}
-                                >
+                                <Tippy content="Chia sẻ với Facebook" zIndex={1000001} offset={[0, 8]}>
                                     <a
                                         href="https://facebook.com/"
                                         className={cx('share-item')}
@@ -192,11 +173,7 @@ function VideoModal(props) {
                                         <SvgIcon icon={iconFacebookShare} />
                                     </a>
                                 </Tippy>
-                                <Tippy
-                                    content="Chia sẻ với WhatsApp"
-                                    zIndex={1000001}
-                                    offset={[0, 8]}
-                                >
+                                <Tippy content="Chia sẻ với WhatsApp" zIndex={1000001} offset={[0, 8]}>
                                     <a
                                         href="https://wa.me"
                                         className={cx('share-item')}
@@ -206,11 +183,7 @@ function VideoModal(props) {
                                         <SvgIcon icon={iconWhatsApp} />
                                     </a>
                                 </Tippy>
-                                <Tippy
-                                    content="Chia sẻ với Twitter"
-                                    zIndex={1000001}
-                                    offset={[0, 8]}
-                                >
+                                <Tippy content="Chia sẻ với Twitter" zIndex={1000001} offset={[0, 8]}>
                                     <a
                                         href="https://twitter.com"
                                         className={cx('share-item')}
@@ -230,16 +203,10 @@ function VideoModal(props) {
                                     }}
                                 >
                                     <span
-                                        className={cx(
-                                            'share-item',
-                                            'share-more',
-                                        )}
+                                        className={cx('share-item', 'share-more')}
                                         onClick={(e) => e.stopPropagation()}
                                     >
-                                        <SvgIcon
-                                            icon={iconShareMini}
-                                            size={16}
-                                        />
+                                        <SvgIcon icon={iconShareMini} size={16} />
                                     </span>
                                 </SharePopper>
                             </div>
@@ -248,12 +215,8 @@ function VideoModal(props) {
                         {/* Copy Link */}
 
                         <div className={cx('copy-link')}>
-                            <p className={cx('link')}>
-                                Https://tiktok.nghiane.cf/
-                            </p>
-                            <button className={cx('copy-btn')}>
-                                Sao chép liên kết
-                            </button>
+                            <p className={cx('link')}>Https://tiktok.nghiane.cf/</p>
+                            <button className={cx('copy-btn')}>Sao chép liên kết</button>
                         </div>
                     </div>
                 </header>
@@ -265,10 +228,7 @@ function VideoModal(props) {
 
                 <footer className={cx('create-comment')}>
                     <div className={cx('no-login')}>
-                        <p
-                            className={cx('notify-btn')}
-                            onClick={!currentUser ? loginModalShow : null}
-                        >
+                        <p className={cx('notify-btn')} onClick={!currentUser ? loginModalShow : null}>
                             Please log in to comment
                         </p>
                     </div>

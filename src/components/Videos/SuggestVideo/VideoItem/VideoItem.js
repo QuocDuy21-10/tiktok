@@ -8,18 +8,14 @@ import styles from './VideoItem.module.scss';
 import Button from '~/components/Button';
 import Img from '~/components/Img';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconComment,
-    iconHeart,
-    iconMusic,
-    iconShare,
-} from '~/components/SvgIcons/IconsRepo';
+import { iconComment, iconHeart, iconMusic, iconShare } from '~/components/SvgIcons/IconsRepo';
 import ShowTick from '~/components/ShowTick';
 import AccountPreview from '~/components/Items/AccountItem/AccountPreview';
 import VideoControl from '../VideoControl';
 import SharePopper from '~/components/Shares/SharePopper';
 import dataTemp from '~/temp/data';
 import { ModalContextKey } from '~/contexts/ModalContext';
+import HashtagFilter from '~/components/Filters/HashtagFilter';
 
 const cx = classNames.bind(styles);
 
@@ -55,12 +51,14 @@ function VideoItem({ videoId, videoInfo, videoArray }) {
     } = videoInfo;
 
     useLayoutEffect(() => {
+        const optionsScroll = {
+            block: 'start',
+            behavior: 'smooth',
+        };
         videoArray[videoId] = {
             id: videoId,
             data: videoInfo,
-            wrapperIntoView: wrapperRef.current.scrollIntoView.bind(
-                wrapperRef.current,
-            ),
+            wrapperIntoView: wrapperRef.current.scrollIntoView.bind(wrapperRef.current, optionsScroll),
             inView: null,
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -96,42 +94,27 @@ function VideoItem({ videoId, videoInfo, videoArray }) {
                         customTippy={{ delay: [1000, 250], offset: [0, 16] }}
                     >
                         <Link className={cx('user-info')} to={'/@' + userName}>
-                            <Img
-                                className={cx('avatar', 'small-avatar')}
-                                src={avatarUrl}
-                            />
+                            <Img className={cx('avatar', 'small-avatar')} src={avatarUrl} />
                             <p className={cx('name')}>
                                 <span className={cx('user-name')}>
                                     {userName} <ShowTick tick={tick} />
                                 </span>
-                                <span
-                                    className={cx('full-name')}
-                                >{`${firstName} ${lastName}`}</span>
+                                <span className={cx('full-name')}>{`${firstName} ${lastName}`}</span>
                             </p>
                         </Link>
                     </AccountPreview>
-                    <Button
-                        outline
-                        className={cx('follow-btn')}
-                        onClick={!currentUser ? loginModalShow : null}
-                    >
+                    <Button outline className={cx('follow-btn')} onClick={!currentUser ? loginModalShow : null}>
                         Follow
                     </Button>
 
                     {/* Description  */}
                     <p className={cx('description')}>
-                        <span>{description}</span>
-                        <a href="#" className={cx('hashtag')}>
-                            #tiktok_clone
-                        </a>
+                        <HashtagFilter>{description}</HashtagFilter>
                     </p>
 
                     {/* Music info */}
                     <a href="#" className={cx('music-info')}>
-                        <SvgIcon
-                            className={cx('icon-music')}
-                            icon={iconMusic}
-                        />
+                        <SvgIcon className={cx('icon-music')} icon={iconMusic} />
                         {musicInfo || `Nhạc nền - ${firstName} ${lastName}`}
                     </a>
                 </div>
@@ -143,26 +126,16 @@ function VideoItem({ videoId, videoInfo, videoArray }) {
                     {/* Interactive space */}
                     <div className={cx('interactive-space')}>
                         <label className={cx('interactive-item')}>
-                            <button
-                                className={cx('item-icon')}
-                                onClick={!currentUser ? loginModalShow : null}
-                            >
+                            <button className={cx('item-icon')} onClick={!currentUser ? loginModalShow : null}>
                                 <SvgIcon icon={iconHeart} />
                             </button>
-                            <strong className={cx('item-count')}>
-                                {likesCount}
-                            </strong>
+                            <strong className={cx('item-count')}>{likesCount}</strong>
                         </label>
                         <label className={cx('interactive-item')}>
-                            <button
-                                className={cx('item-icon')}
-                                onClick={!currentUser ? loginModalShow : null}
-                            >
+                            <button className={cx('item-icon')} onClick={!currentUser ? loginModalShow : null}>
                                 <SvgIcon icon={iconComment} />
                             </button>
-                            <strong className={cx('item-count')}>
-                                {commentsCount}
-                            </strong>
+                            <strong className={cx('item-count')}>{commentsCount}</strong>
                         </label>
 
                         <SharePopper data={videoShares}>
@@ -170,9 +143,7 @@ function VideoItem({ videoId, videoInfo, videoArray }) {
                                 <button className={cx('item-icon')}>
                                     <SvgIcon icon={iconShare} />
                                 </button>
-                                <strong className={cx('item-count')}>
-                                    {sharesCount || 'Chia sẻ'}
-                                </strong>
+                                <strong className={cx('item-count')}>{sharesCount || 'Chia sẻ'}</strong>
                             </label>
                         </SharePopper>
                     </div>

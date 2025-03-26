@@ -4,17 +4,13 @@ import { useInView } from 'react-intersection-observer';
 import classNames from 'classnames/bind';
 
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconFlag,
-    iconMute,
-    iconPauseVideo,
-    iconPlayVideo,
-    iconVolume,
-} from '~/components/SvgIcons/IconsRepo';
+import { iconFlag, iconMute, iconPauseVideo, iconPlayVideo, iconVolume } from '~/components/SvgIcons/IconsRepo';
 import TiktokLoading from '~/components/Loadings/TiktokLoading';
 import styles from './VideoControl.module.scss';
 import { VideoContextKey } from '~/contexts/VideoContext';
 import { VideoModalContextKey } from '~/contexts/VideoModalContext';
+import Img from '~/components/Img';
+import { assetImages } from '~/assets/images';
 
 const cx = classNames.bind(styles);
 
@@ -28,14 +24,11 @@ function VideoControl({ videoId, videoInfo }) {
         },
     } = videoInfo;
 
-    const directionVideoClass =
-        videoWidth - videoHeight < 0 ? 'vertical' : 'horizontal';
+    const directionVideoClass = videoWidth - videoHeight < 0 ? 'vertical' : 'horizontal';
 
     // Get data from the context
-    const { volumeState, mutedState, videoArray, priorityVideoState } =
-        useContext(VideoContextKey);
-    const { videoModalState, setPropsVideoModal } =
-        useContext(VideoModalContextKey);
+    const { volumeState, mutedState, videoArray, priorityVideoState } = useContext(VideoContextKey);
+    const { videoModalState, setPropsVideoModal } = useContext(VideoModalContextKey);
     const [isVideoModalShow, videoModalShow] = videoModalState;
 
     // STATE
@@ -62,7 +55,11 @@ function VideoControl({ videoId, videoInfo }) {
 
     useEffect(() => {
         playing && setDefaultStatus(false);
-        playing ? videoRef.current.play() : videoRef.current.pause();
+        playing
+            ? videoRef.current.play().catch((err) => {
+                  err.code !== 20 && console.error(err);
+              })
+            : videoRef.current.pause();
     }, [playing]);
 
     useEffect(() => {
@@ -85,9 +82,7 @@ function VideoControl({ videoId, videoInfo }) {
             let percent = volumeValid * 100;
 
             volumeBarRef.current.style.width = percent + '%';
-            volumeDotRef.current.style.transform = `translate(${
-                100 - percent
-            }%, -50%)`;
+            volumeDotRef.current.style.transform = `translate(${100 - percent}%, -50%)`;
         }
     }, [volume, muted]);
     // Update inviewArr when inView is changed
@@ -100,29 +95,22 @@ function VideoControl({ videoId, videoInfo }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isInView]);
     useEffect(() => {
-        userInteracting &&
-            window.addEventListener('scroll', handleRemoveInteractive);
+        userInteracting && window.addEventListener('scroll', handleRemoveInteractive);
 
         return () => {
-            userInteracting &&
-                window.removeEventListener('scroll', handleRemoveInteractive);
+            userInteracting && window.removeEventListener('scroll', handleRemoveInteractive);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [userInteracting]);
     // Handle Video Play Or Not
     // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
-        if (
-            (priorityVideo !== -1 && videoId !== priorityVideo) ||
-            isVideoModalShow
-        ) {
+        if ((priorityVideo !== -1 && videoId !== priorityVideo) || isVideoModalShow) {
             playing && handleResetVideo();
             return;
         }
         if (isInView && !userInteracting) {
-            const activeId = videoArray[0].findIndex(
-                (obj) => obj.inView === true,
-            );
+            const activeId = Object.values(videoArray).findIndex((obj) => obj?.inView === true);
             videoId === activeId ? setPlaying(true) : handleResetVideo();
         }
     });
@@ -140,6 +128,8 @@ function VideoControl({ videoId, videoInfo }) {
     };
     const updateInViewArr = () => {
         videoArray[videoId].inView = isInView;
+        // when the inview status of this video changes -> update the next video
+        // (so that next video can play or stop respectively)
         videoArray[videoId + 1]?.update?.call(this, (prev) => !prev);
     };
 
@@ -156,9 +146,7 @@ function VideoControl({ videoId, videoInfo }) {
         setTimeout(() => {
             const activeId = findFirstInViewId();
 
-            videoId !== activeId
-                ? handleResetVideo()
-                : setUserInteracting(false);
+            videoId !== activeId ? handleResetVideo() : setUserInteracting(false);
 
             setPriorityVideo(-1);
         }, 250);
@@ -167,9 +155,8 @@ function VideoControl({ videoId, videoInfo }) {
         window.removeEventListener('scroll', handleRemoveInteractive);
     };
     const findFirstInViewId = () => {
-        const firstInViewId = videoArray.findIndex(
-            (obj) => obj.inView === true,
-        );
+        // Fixbug: videoArray is an object, so we need to convert it to an array to use findIndex
+        const firstInViewId = videoArray.findIndex((obj) => obj?.inView === true);
         return firstInViewId;
     };
 
@@ -191,9 +178,7 @@ function VideoControl({ videoId, videoInfo }) {
 
         // Update UI volume bar
         volumeBarRef.current.style.width = valueValid + '%';
-        volumeDotRef.current.style.transform = `translate(${
-            100 - valueValid
-        }%, -50%)`;
+        volumeDotRef.current.style.transform = `translate(${100 - valueValid}%, -50%)`;
 
         // Set volume of video
         videoRef.current.volume = valueValid / 100;
@@ -209,6 +194,10 @@ function VideoControl({ videoId, videoInfo }) {
     };
 
     const handleOpenVideoModal = () => {
+        // if having video priority -> reset about -1
+        setPriorityVideo(-1);
+        // put the video to the top of inview
+        videoArray[videoId].wrapperIntoView();
         const propsVideoModal = {
             index: videoId,
             data: videoInfo,
@@ -221,57 +210,45 @@ function VideoControl({ videoId, videoInfo }) {
 
     return (
         <div className={cx('player-space', directionVideoClass)}>
-            <p className={cx('default-space')}></p>
-            {loading && playing && (
-                <SvgIcon
-                    className={cx('video-loading')}
-                    icon={<TiktokLoading medium />}
+            {loading && playing && <SvgIcon className={cx('video-loading')} icon={<TiktokLoading medium />} />}
+            <div className={cx('default-space')} onClick={handleOpenVideoModal}>
+                <Img
+                    className={cx('thumb')}
+                    src={thumbUrl}
+                    ref={inViewRef}
+                    fallback={
+                        directionVideoClass === 'vertical'
+                            ? assetImages.imageTransparentVertical
+                            : assetImages.imageTransparentHorizontal
+                    }
                 />
-            )}
-            <img
-                className={cx('thumb')}
-                src={thumbUrl}
-                alt=""
-                ref={inViewRef}
-            />
-            <video
-                ref={videoRef}
-                className={cx('video', {
-                    hidden: defaultStatus,
-                })}
-                loop
-                onWaiting={() => setLoading(true)}
-                onPlaying={() => setLoading(false)}
-                onClick={handleOpenVideoModal}
-            >
-                <source src={videoUrl} />
-            </video>
-
+                <video
+                    ref={videoRef}
+                    className={cx('video', {
+                        hidden: defaultStatus,
+                    })}
+                    loop
+                    onWaiting={() => setLoading(true)}
+                    onPlaying={() => setLoading(false)}
+                >
+                    <source src={videoUrl} />
+                </video>
+            </div>
             {/* Video Control */}
             <button className={cx('control', 'report-btn')}>
                 <SvgIcon icon={iconFlag} />
                 <span>Báo cáo</span>
             </button>
 
-            <button
-                className={cx('control', 'play-control')}
-                onClick={handleTogglePlayBtn}
-            >
-                {playing ? (
-                    <SvgIcon icon={iconPlayVideo} size={20} />
-                ) : (
-                    <SvgIcon icon={iconPauseVideo} size={20} />
-                )}
+            <button className={cx('control', 'play-control')} onClick={handleTogglePlayBtn}>
+                {playing ? <SvgIcon icon={iconPlayVideo} size={20} /> : <SvgIcon icon={iconPauseVideo} size={20} />}
             </button>
 
             <div className={cx('volume-container')}>
                 <div className={cx('volume-control')}>
                     <div className={cx('volume-background')}>
                         <div className={cx('volume-bar')} ref={volumeBarRef}>
-                            <div
-                                className={cx('volume-dot')}
-                                ref={volumeDotRef}
-                            ></div>
+                            <div className={cx('volume-dot')} ref={volumeDotRef}></div>
                         </div>
                     </div>
 
@@ -285,15 +262,8 @@ function VideoControl({ videoId, videoInfo }) {
                         onMouseUp={handleSetVolume}
                     />
                 </div>
-                <button
-                    className={cx('control', 'volume-btn', { mute: muted })}
-                    onClick={handleVolumeBtn}
-                >
-                    {muted ? (
-                        <SvgIcon icon={iconMute} size={24} />
-                    ) : (
-                        <SvgIcon icon={iconVolume} size={24} />
-                    )}
+                <button className={cx('control', 'volume-btn', { mute: muted })} onClick={handleVolumeBtn}>
+                    {muted ? <SvgIcon icon={iconMute} size={24} /> : <SvgIcon icon={iconVolume} size={24} />}
                 </button>
             </div>
         </div>

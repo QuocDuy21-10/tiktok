@@ -42,28 +42,15 @@ function AccountPreview({
                 {/* Header */}
                 <div className={cx('preview-header')}>
                     <Link to={`/@${userName}`} onClick={onCloseModal}>
-                        <Img
-                            className={cx('avatar')}
-                            src={avatarUrl}
-                            alt={fullName}
-                        />
+                        <Img className={cx('avatar')} src={avatarUrl} alt={fullName} />
                     </Link>
-                    <Button
-                        color={!bio}
-                        outline={!!bio}
-                        medium={!!bio}
-                        onClick={!currentUse ? loginModalShow : null}
-                    >
+                    <Button color={!bio} outline={!!bio} medium={!!bio} onClick={!currentUse ? loginModalShow : null}>
                         Follow
                     </Button>
                 </div>
 
                 {/* Body */}
-                <Link
-                    to={`/@${userName}`}
-                    className={cx('preview-body')}
-                    onClick={onCloseModal}
-                >
+                <Link to={`/@${userName}`} className={cx('preview-body')} onClick={onCloseModal}>
                     <span className={cx('username')}>{userName}</span>
                     {<ShowTick tick={tick} />}
                     <br />
@@ -84,17 +71,25 @@ function AccountPreview({
     );
 
     return (
-        <TippyHeadless
-            placement="bottom-start"
-            interactive
-            delay={[1000, 0]}
-            appendTo={document.body}
-            popperOptions={{ modifiers: [{ name: 'flip', enabled: false }] }}
-            {...customTippy}
-            render={renderPreview}
-        >
-            {children}
-        </TippyHeadless>
+        // Interactive tippy element may not be accessible via keyboard navigation because it is not directly
+        // after the reference element in the DOM source order.
+
+        // Using a wrapper <span> tag around the reference element solves this by creating
+        // a new parentNode context.
+
+        <span>
+            <TippyHeadless
+                placement="bottom-start"
+                interactive
+                delay={[1000, 0]}
+                appendTo={document.body}
+                popperOptions={{ modifiers: [{ name: 'flip', enabled: false }] }}
+                {...customTippy}
+                render={renderPreview}
+            >
+                {children}
+            </TippyHeadless>
+        </span>
     );
 }
 

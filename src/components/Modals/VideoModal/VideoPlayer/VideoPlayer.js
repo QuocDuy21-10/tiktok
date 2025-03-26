@@ -72,15 +72,15 @@ function VideoPlayer({
         // update UI
         let percent = volumeValid * 100;
         volumeBarRef.current.style.width = percent + '%';
-        volumeDotRef.current.style.transform = `translate(${
-            100 - percent
-        }%, -50%)`;
+        volumeDotRef.current.style.transform = `translate(${100 - percent}%, -50%)`;
     }, [muted, volume]);
 
     useEffect(() => {
         const handleKeyUp = (e) => {
             if (e.keyCode === 77) {
-                setMuted(!muted);
+                // if there is an open modal then do nothing
+                const isModalShow = document.body.classList.contains('modal');
+                if (isModalShow) return;
             }
         };
         window.addEventListener('keyup', handleKeyUp);
@@ -130,9 +130,7 @@ function VideoPlayer({
 
         // update volume bar
         volumeBarRef.current.style.width = value + '%';
-        volumeDotRef.current.style.transform = `translate(${
-            100 - value
-        }%, -50%)`;
+        volumeDotRef.current.style.transform = `translate(${100 - value}%, -50%)`;
 
         // Setvolume
         const volumeValid = volumeValidate(value / 100);
@@ -165,16 +163,9 @@ function VideoPlayer({
 
     return (
         <div className={cx('video-player')} onClick={toggltPlay}>
-            <p
-                className={cx('video__background')}
-                style={{ backgroundImage: `url('${thumbUrl}')` }}
-            ></p>
+            <p className={cx('video__background')} style={{ backgroundImage: `url('${thumbUrl}')` }}></p>
             <div className={cx('video__space')}>
-                <img
-                    className={cx({ hidden: videoStart })}
-                    src={thumbUrl}
-                    alt=""
-                />
+                <img className={cx({ hidden: videoStart })} src={thumbUrl} alt="" />
                 <video
                     src={videoUrl}
                     ref={videoRef}
@@ -184,10 +175,7 @@ function VideoPlayer({
                     onPlaying={() => setLoading(false)}
                 ></video>
             </div>
-            <button
-                className={cx('btn', 'close-btn')}
-                onClick={() => handleClose('back')}
-            >
+            <button className={cx('btn', 'close-btn')} onClick={() => handleClose('back')}>
                 <SvgIcon icon={iconCloseX} size={25} />
             </button>
             <button
@@ -200,33 +188,21 @@ function VideoPlayer({
                 Báo cáo
             </button>
             {index !== 0 && !!handlePrevVideo && (
-                <button
-                    className={cx('btn', 'prev-btn')}
-                    onClick={handleClickPrev}
-                >
+                <button className={cx('btn', 'prev-btn')} onClick={handleClickPrev}>
                     <SvgIcon icon={iconArrowToBot2} size={28} />
                 </button>
             )}
             {!!handleNextVideo && (
-                <button
-                    className={cx('btn', 'next-btn')}
-                    onClick={handleClickNext}
-                >
+                <button className={cx('btn', 'next-btn')} onClick={handleClickNext}>
                     <SvgIcon icon={iconArrowToBot2} size={28} />
                 </button>
             )}
 
-            <div
-                className={cx('volume-container')}
-                onClick={(e) => e.stopPropagation()}
-            >
+            <div className={cx('volume-container')} onClick={(e) => e.stopPropagation()}>
                 <div className={cx('volume-control')}>
                     <div className={cx('volume-background')}>
                         <div className={cx('volume-bar')} ref={volumeBarRef}>
-                            <div
-                                className={cx('volume-dot')}
-                                ref={volumeDotRef}
-                            ></div>
+                            <div className={cx('volume-dot')} ref={volumeDotRef}></div>
                         </div>
                     </div>
                     <input
@@ -239,15 +215,8 @@ function VideoPlayer({
                         onMouseUp={handleSetVolume}
                     />
                 </div>
-                <button
-                    className={cx('btn', 'volume-btn')}
-                    onClick={handleToggleMute}
-                >
-                    {muted ? (
-                        <SvgIcon icon={iconMute} size={24} />
-                    ) : (
-                        <SvgIcon icon={iconVolume} size={24} />
-                    )}
+                <button className={cx('btn', 'volume-btn')} onClick={handleToggleMute}>
+                    {muted ? <SvgIcon icon={iconMute} size={24} /> : <SvgIcon icon={iconVolume} size={24} />}
                 </button>
             </div>
 
@@ -257,12 +226,7 @@ function VideoPlayer({
                 </span>
             )}
 
-            {loading && (
-                <SvgIcon
-                    className={cx('loading')}
-                    icon={<TiktokLoading medium />}
-                />
-            )}
+            {loading && <SvgIcon className={cx('loading')} icon={<TiktokLoading medium />} />}
         </div>
     );
 }

@@ -56,9 +56,7 @@ function Profile() {
 
     useEffect(() => {
         const getUserInfo = async () => {
-            const dataResponse = await accountService.getUserAccount(
-                usernameParams,
-            );
+            const dataResponse = await accountService.getUserAccount(usernameParams);
 
             // set user data
             setInfoUser(dataResponse);
@@ -78,10 +76,7 @@ function Profile() {
         <div className={cx('wrapper')}>
             {/* Info is loading */}
             {infoUser === null && (
-                <header
-                    style={{ marginBottom: 40 }}
-                    className={cx('user-container')}
-                >
+                <header style={{ marginBottom: 40 }} className={cx('user-container')}>
                     <div className={cx('account-info')}>
                         <AvatarLoading />
                         <div style={{ marginTop: 16 }}>
@@ -105,11 +100,7 @@ function Profile() {
             {!!infoUser && (
                 <header className={cx('user-container')}>
                     <div className={cx('action')}>
-                        <SharePopper
-                            data={profileShares}
-                            customTippy={customTippy}
-                            arrowTop
-                        >
+                        <SharePopper data={profileShares} customTippy={customTippy} arrowTop>
                             <span className={cx('icon')}>
                                 <SvgIcon icon={iconShareRegular} />
                             </span>
@@ -123,23 +114,13 @@ function Profile() {
                             zIndex={10000}
                             render={(attrs) => (
                                 <div tabIndex="-1" {...attrs}>
-                                    <PopperWrapper
-                                        className={cx('more-popper')}
-                                    >
-                                        <div
-                                            className={cx('arrow-popper')}
-                                            data-popper-arrow
-                                        />
+                                    <PopperWrapper className={cx('more-popper')}>
+                                        <div className={cx('arrow-popper')} data-popper-arrow />
                                         <Button
                                             className={cx('more-item')}
                                             textClassName={cx('item__text')}
                                             primary
-                                            leftIcon={
-                                                <SvgIcon
-                                                    icon={iconFlag}
-                                                    size={16}
-                                                />
-                                            }
+                                            leftIcon={<SvgIcon icon={iconFlag} size={16} />}
                                         >
                                             Báo cáo
                                         </Button>
@@ -147,12 +128,7 @@ function Profile() {
                                             className={cx('more-item')}
                                             textClassName={cx('item__text')}
                                             primary
-                                            leftIcon={
-                                                <SvgIcon
-                                                    icon={iconBlock}
-                                                    size={16}
-                                                />
-                                            }
+                                            leftIcon={<SvgIcon icon={iconBlock} size={16} />}
                                         >
                                             Chặn
                                         </Button>
@@ -171,48 +147,26 @@ function Profile() {
                             <h2 className={cx('account__username')}>
                                 {username} <ShowTick tick={tick} size={20} />
                             </h2>
-                            <h1
-                                className={cx('account__fullname')}
-                            >{`${firstName} ${lastName}`}</h1>
-                            <Button
-                                className={cx('follow-btn')}
-                                color
-                                medium
-                                onClick={loginModalShow}
-                            >
+                            <h1 className={cx('account__fullname')}>{`${firstName} ${lastName}`}</h1>
+                            <Button className={cx('follow-btn')} color medium onClick={loginModalShow}>
                                 Follow
                             </Button>
                         </div>
                     </div>
                     <div className={cx('count-info')}>
-                        <strong className={cx('num__count')}>
-                            {followingsCount}
-                        </strong>
+                        <strong className={cx('num__count')}>{followingsCount}</strong>
                         <span className={cx('title__count')}>Đang Follow</span>
-                        <strong className={cx('num__count')}>
-                            {followersCount}
-                        </strong>
+                        <strong className={cx('num__count')}>{followersCount}</strong>
                         <span className={cx('title__count')}>Follower</span>
-                        <strong className={cx('num__count')}>
-                            {likesCount}
-                        </strong>
+                        <strong className={cx('num__count')}>{likesCount}</strong>
                         <span className={cx('title__count')}>Thích</span>
                     </div>
 
                     <p className={cx('bio-info')}>{bio || 'Chưa có tiểu sử'}</p>
 
                     {websiteAddress && (
-                        <a
-                            href={websiteAddress}
-                            className={cx('website-info')}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <SvgIcon
-                                className={cx('icon')}
-                                icon={iconLinkRegular}
-                                size={18}
-                            />
+                        <a href={websiteAddress} className={cx('website-info')} target="_blank" rel="noreferrer">
+                            <SvgIcon className={cx('icon')} icon={iconLinkRegular} size={18} />
                             {websiteAddress}
                         </a>
                     )}
@@ -220,9 +174,7 @@ function Profile() {
             )}
 
             {/* Video Space */}
-            {infoUser !== undefined && (
-                <VideoProfile user={username} data={videoData} />
-            )}
+            {infoUser !== undefined && <VideoProfile user={username} data={videoData} />}
         </div>
     );
 }

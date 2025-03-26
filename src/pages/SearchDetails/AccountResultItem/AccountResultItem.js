@@ -29,10 +29,7 @@ function AccountResultItem({ data }) {
                 <p className={cx('info')}>
                     <span>{fullname}</span>
                     {' · '}
-                    <strong className={cx('count-follower')}>
-                        {followersCount}
-                    </strong>{' '}
-                    Follower
+                    <strong className={cx('count-follower')}>{followersCount}</strong> Follower
                 </p>
                 <p className={cx('bio')}>{bio}</p>
             </div>

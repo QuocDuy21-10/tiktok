@@ -7,10 +7,15 @@ import downloadWithMicrosoft from './download-app/download-with-microsorf.png';
 import downloadWithGooglePlay from './download-app/download-with-googleplay.png';
 import downloadWithAppstore from './download-app/download-with-appstore.png';
 import downloadWithAmazon from './download-app/download-with-amazon.png';
+import pageNotFoundBackground from './backgrounds/page-not-found.png';
+import imageTransparentVertical from './files/image-transparent-vertical.png';
+import imageTransparentHorizontal from './files/image-transparent-horizontal.png';
 
 const assetImages = {
     logo,
     noImage,
+    imageTransparentHorizontal,
+    imageTransparentVertical,
     loginWithQRGuide,
     loginWithQRGuideDark,
     exampleQR,
@@ -18,6 +23,7 @@ const assetImages = {
     downloadWithGooglePlay,
     downloadWithAppstore,
     downloadWithAmazon,
+    pageNotFoundBackground,
 };
 
 export default assetImages;

@@ -45,34 +45,16 @@ function SuggestFollow() {
 
             return (
                 <div key={index} className={cx('suggest-item')}>
-                    <Link
-                        className={cx('content-wrapper')}
-                        to={`/@${username}`}
-                        target="_blank"
-                    >
-                        <VideoPreview
-                            videoId={index}
-                            data={popularVideo}
-                            playIdState={[playId, setPlayId]}
-                        >
+                    <Link className={cx('content-wrapper')} to={`/@${username}`} target="_blank">
+                        <VideoPreview videoId={index} data={popularVideo} playIdState={[playId, setPlayId]}>
                             <div className={cx('short-info')}>
-                                <Img
-                                    className={cx('info__avatar')}
-                                    src={avatarUrl}
-                                />
-                                <h2
-                                    className={cx('info__fullname')}
-                                >{`${firstName} ${lastName}`}</h2>
+                                <Img className={cx('info__avatar')} src={avatarUrl} />
+                                <h2 className={cx('info__fullname')}>{`${firstName} ${lastName}`}</h2>
                                 <h4 className={cx('info__username')}>
                                     {username}
                                     <ShowTick tick={tick} size={12} />
                                 </h4>
-                                <Button
-                                    className={cx('info__follow-btn')}
-                                    color
-                                    medium
-                                    onClick={handleFollow}
-                                >
+                                <Button className={cx('info__follow-btn')} color medium onClick={handleFollow}>
                                     Follow
                                 </Button>
                             </div>

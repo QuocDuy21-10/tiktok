@@ -7,11 +7,8 @@ import { assetImages } from '~/assets/images/';
 
 const cx = classNames.bind(styles);
 
-const Img = forwardRef(function (
-    { className, src, alt = '', fallback = assetImages.noImage, ...props },
-    REF,
-) {
-    const [error, setError] = useState(false);
+const Img = forwardRef(function ({ className, src, alt = '', fallback = assetImages.noImage, ...props }, REF) {
+    const [error, setError] = useState(null);
     const handleImageError = () => {
         setError(fallback);
     };
@@ -27,10 +24,10 @@ const Img = forwardRef(function (
     );
 });
 
-Image.propTypes = {
+Img.propTypes = {
     src: PropTypes.string.isRequired,
     fallback: PropTypes.string,
     alt: PropTypes.string,
 };
 
-export default Image;
+export default Img;

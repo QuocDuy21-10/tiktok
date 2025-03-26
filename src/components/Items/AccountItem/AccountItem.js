@@ -42,11 +42,7 @@ function AccountItem({ accountInfo, hoverActive = false, customTippy }) {
     return (
         <CompWrapper {...comProps}>
             <Link to={`/@${username}`} className={cx('wrapper')}>
-                <Image
-                    className={cx('avatar')}
-                    src={avatarUrl}
-                    alt={fullName}
-                />
+                <Image className={cx('avatar')} src={avatarUrl} alt={fullName} />
                 <div className={cx('body')}>
                     <h4 className={cx('username')}>
                         {username}

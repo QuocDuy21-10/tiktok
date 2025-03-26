@@ -10,12 +10,7 @@ import ShowTick from '~/components/ShowTick';
 const cx = classNames.bind(styles);
 
 function SearchAccountItem({ accountInfo, className, onClick }) {
-    const {
-        avatar: avatarUrl,
-        nickname: userName,
-        full_name: fullName,
-        tick,
-    } = accountInfo;
+    const { avatar: avatarUrl, nickname: userName, full_name: fullName, tick } = accountInfo;
 
     return (
         <Link

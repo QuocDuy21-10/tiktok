@@ -13,7 +13,8 @@ function CommentShow({ videoId, onCloseModal }) {
 
     const loadingComment = Array(9).fill();
 
-    const currentUser = false;
+    // Fake current user to get comment
+    const currentUser = true;
 
     useEffect(() => {
         if (!currentUser) {
@@ -24,8 +25,9 @@ function CommentShow({ videoId, onCloseModal }) {
             setLoading(true);
 
             const dataResponse = await commentService.get(videoId);
+            const dataOk = Array.isArray(dataResponse) ? dataResponse : [];
 
-            setComments(dataResponse);
+            setComments(dataOk);
             setLoading(false);
         };
         fetchAPI();
@@ -37,23 +39,15 @@ function CommentShow({ videoId, onCloseModal }) {
             ? loadingComment.map((val, index) => {
                   return <CommentLoading key={index} />;
               })
-            : comments.map((cmt, index) => {
-                  return (
-                      <CommentItem
-                          key={index}
-                          data={cmt}
-                          onCloseModal={onCloseModal}
-                      />
-                  );
+            : comments.map((comment, index) => {
+                  return <CommentItem key={index} data={comment} onCloseModal={onCloseModal} />;
               });
     };
 
     return (
         <div className={cx('comment-list')}>
             {!currentUser ? (
-                <p className={cx('no-login')}>
-                    Hãy đăng nhập để bình luận và xem bình luận của người khác!
-                </p>
+                <p className={cx('no-login')}>Hãy đăng nhập để bình luận và xem bình luận của người khác!</p>
             ) : (
                 renderComment()
             )}

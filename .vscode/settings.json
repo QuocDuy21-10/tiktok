@@ -1,4 +1,9 @@
 {
     "editor.formatOnSave": true,
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    //Tắt kiểm tra chính tả cho thư mục lotties/items
+    "cSpell.ignorePaths": ["src/assets/lotties/items/*.json"],
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    }
 }
