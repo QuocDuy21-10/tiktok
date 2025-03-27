@@ -1,10 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import PropTypes from 'prop-types';
+import { useEffect, useState, useContext, useRef } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 
-import { useEffect, useState, useContext } from 'react';
+import { toggleMuted } from '~/redux/slices/videoSlice';
 import VideoItem from './VideoItem';
 import { useLocalStorage } from '~/hooks';
-import configs from '~/configs';
+
 import VideoContext from '~/contexts/VideoContext';
 import { VideoModalContextKey } from '~/contexts/VideoModalContext';
 
@@ -14,21 +16,21 @@ function SuggestVideo({ data = [] }) {
     const [isVideoModalShow] = videoModalState;
 
     // Local storage
-    const videoStorageKey = configs.localStorage.videoControl;
-    const [dataStorage, setDataStorage] = useLocalStorage(videoStorageKey);
+    const { setDataStorage } = useLocalStorage();
+
+    // Redux
+    const dispatch = useDispatch();
+    const { volume } = useSelector((state) => state.video);
 
     // State
-    const [videoArray] = useState([]);
-    const [volume, setVolume] = useState(dataStorage.volume || 0.6);
-    const [muted, setMuted] = useState(true);
     const [priorityVideo, setPriorityVideo] = useState(-1);
+    // Ref
+    const videoArrayRef = useRef([]);
 
     // Set value for context
     const contextValue = {
-        volumeState: [volume, setVolume],
-        mutedState: [muted, setMuted],
         priorityVideoState: [priorityVideo, setPriorityVideo],
-        videoArray: videoArray,
+        videoArray: videoArrayRef.current,
     };
 
     // Set volume value to localstorage when it changed
@@ -52,7 +54,7 @@ function SuggestVideo({ data = [] }) {
             switch (keyCode) {
                 // key M
                 case 77:
-                    setMuted(!muted);
+                    dispatch(toggleMuted());
                     break;
 
                 // Space & down arrow
@@ -107,14 +109,14 @@ function SuggestVideo({ data = [] }) {
 
     // Function
     function handleScroll(type) {
-        const fisrtInViewId = videoArray.findIndex((inViewObj) => inViewObj.inView === true);
+        const fisrtInViewId = videoArrayRef.current.findIndex((inViewObj) => inViewObj.inView === true);
         const currentVideoId = priorityVideo !== -1 ? priorityVideo : fisrtInViewId;
 
         if (currentVideoId === -1) {
             return;
         }
-        const prevVideo = videoArray[currentVideoId - 1];
-        const nextVideo = videoArray[currentVideoId + 1];
+        const prevVideo = videoArrayRef.current[currentVideoId - 1];
+        const nextVideo = videoArrayRef.current[currentVideoId + 1];
         switch (type) {
             case 'up':
                 if (prevVideo) {
@@ -146,7 +148,7 @@ function SuggestVideo({ data = [] }) {
     return (
         <VideoContext value={contextValue}>
             {data.map((video, index) => {
-                return <VideoItem key={index} videoArray={videoArray} videoInfo={video} videoId={index} />;
+                return <VideoItem key={index} videoArray={videoArrayRef.current} videoInfo={video} videoId={index} />;
             })}
         </VideoContext>
     );

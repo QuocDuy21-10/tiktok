@@ -4,13 +4,11 @@ import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
 import { iconFollow, iconScanQR } from '~/components/SvgIcons/IconsRepo';
 import { useLocalStorage } from '~/hooks';
-import configs from '~/configs';
 
 const cx = classNames.bind(styles);
 
 function LoginWithQR() {
-    const appStorageKey = configs.localStorage.app;
-    const [dataAppStorage] = useLocalStorage(appStorageKey);
+    const { dataStorage } = useLocalStorage();
 
     return (
         <div className={cx('LoginQR-container')}>
@@ -19,27 +17,19 @@ function LoginWithQR() {
                     <img src={assetImages.exampleQR} alt="QR" />
                 </div>
                 <div className={cx('step-list')}>
+                    <p className={cx('step-item')}>1. Mở ứng dụng TikTok trên thiết bị di động của bạn</p>
                     <p className={cx('step-item')}>
-                        1. Mở ứng dụng TikTok trên thiết bị di động của bạn
+                        2. Trên Hồ sơ, nhấn vào <SvgIcon className={cx('icon')} icon={iconFollow} />
                     </p>
                     <p className={cx('step-item')}>
-                        2. Trên Hồ sơ, nhấn vào{' '}
-                        <SvgIcon className={cx('icon')} icon={iconFollow} />
-                    </p>
-                    <p className={cx('step-item')}>
-                        3. Nhấn vào{' '}
-                        <SvgIcon className={cx('icon')} icon={iconScanQR} /> rồi
-                        quét mã QR để xác nhận thông tin đăng nhập của bạn
+                        3. Nhấn vào <SvgIcon className={cx('icon')} icon={iconScanQR} /> rồi quét mã QR để xác nhận
+                        thông tin đăng nhập của bạn
                     </p>
                 </div>
             </div>
             <div className={cx('right-space')}>
                 <img
-                    src={
-                        dataAppStorage.theme === 'dark'
-                            ? assetImages.loginWithQRGuideDark
-                            : assetImages.loginWithQRGuide
-                    }
+                    src={dataStorage.theme === 'dark' ? assetImages.loginWithQRGuideDark : assetImages.loginWithQRGuide}
                     alt="Guide"
                 />
             </div>

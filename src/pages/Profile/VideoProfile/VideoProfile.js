@@ -1,18 +1,15 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect, useMemo, useContext } from 'react';
 import classNames from 'classnames/bind';
+import { useSelector } from 'react-redux';
+
 import styles from './VideoProfile.module.scss';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconLock,
-    iconLockRegular,
-    iconPlayRegular,
-} from '~/components/SvgIcons/IconsRepo';
+import { iconLock, iconLockRegular, iconPlayRegular } from '~/components/SvgIcons/IconsRepo';
 import VideoLoading from '~/components/Loadings/VideoLoading';
 import VideoPreview from '~/components/Videos/VideoPreview';
 import NotFoundNotify from '~/components/NotFound/NotFoundNotify';
 import { useLocalStorage } from '~/hooks';
-import configs from '~/configs';
 import { VideoModalContextKey } from '~/contexts/VideoModalContext';
 
 const cx = classNames.bind(styles);
@@ -20,13 +17,12 @@ const cx = classNames.bind(styles);
 function VideoProfile({ user, data }) {
     const [playId, setPlayId] = useState(0);
     const [listType, setListType] = useState('videos');
+    // redux
+    const { volume } = useSelector((state) => state.video);
 
     // Modal video data
-    const videoStorageKey = configs.localStorage.videoControl;
-    const [dataStorage, setDataStorage] = useLocalStorage(videoStorageKey);
-    const [volumeModal, setVolumeModal] = useState(dataStorage.volume || 0.6);
-    const { propsVideoModal, setPropsVideoModal, videoModalState } =
-        useContext(VideoModalContextKey);
+    const { setDataStorage } = useLocalStorage();
+    const { propsVideoModal, setPropsVideoModal, videoModalState } = useContext(VideoModalContextKey);
     const [isVideoModalShow] = videoModalState;
 
     const [videos, likedVideos] = data || [];
@@ -46,11 +42,11 @@ function VideoProfile({ user, data }) {
     // Set volume value to localstorage when it changed
     useEffect(() => {
         const data = {
-            volume: volumeModal,
+            volume: volume,
         };
         setDataStorage(data);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [volumeModal]);
+    }, [volume]);
 
     useEffect(() => {
         setPlayId(0);
@@ -61,8 +57,6 @@ function VideoProfile({ user, data }) {
         if (isVideoModalShow) {
             propsVideoModal.handleNextVideo = handleNextVideo;
             propsVideoModal.handlePrevVideo = handlePrevVideo;
-            propsVideoModal.setVolumeOrigin = setVolumeModal;
-
             setPropsVideoModal({ ...propsVideoModal });
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,12 +119,7 @@ function VideoProfile({ user, data }) {
                 return (
                     <div key={index} className={cx('video-item')}>
                         <div className={cx('item__content')}>
-                            <VideoPreview
-                                videoId={index}
-                                playIdState={[playId, setPlayId]}
-                                data={video}
-                                modalActive
-                            />
+                            <VideoPreview videoId={index} playIdState={[playId, setPlayId]} data={video} modalActive />
                             <p className={cx('content__view-count')}>
                                 <SvgIcon icon={iconPlayRegular} size={18} />
                                 <strong>{viewsCount}</strong>
@@ -181,13 +170,7 @@ function VideoProfile({ user, data }) {
                         <NotFoundNotify
                             title="Video đã thích của người dùng này ở trạng thái riêng tư"
                             content={`Các video được thích bởi ${user} hiện đang ẩn`}
-                            icon={
-                                <SvgIcon
-                                    style={{ opacity: 0.34 }}
-                                    icon={iconLockRegular}
-                                    size={90}
-                                />
-                            }
+                            icon={<SvgIcon style={{ opacity: 0.34 }} icon={iconLockRegular} size={90} />}
                         />
                     )}
                 </>

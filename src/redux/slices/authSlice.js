@@ -10,21 +10,15 @@ const initialState = {
     currentUser: {},
 };
 // get current user action
-export const getCurrentUser = createAsyncThunk(
-    'auth/getCurrentUser',
-    async () => {
-        const currentUser = await authService.getCurrentUser();
-        return currentUser;
-    },
-);
+export const getCurrentUser = createAsyncThunk('auth/getCurrentUser', async () => {
+    const currentUser = await authService.getCurrentUser();
+    return currentUser;
+});
 // register action
-export const register = createAsyncThunk(
-    'auth/register',
-    async (registerData) => {
-        const responseData = await authService.register(registerData);
-        return responseData;
-    },
-);
+export const register = createAsyncThunk('auth/register', async (registerData) => {
+    const responseData = await authService.register(registerData);
+    return responseData;
+});
 // login action
 export const login = createAsyncThunk('auth/login', async (loginData) => {
     const responseData = await authService.login(loginData);

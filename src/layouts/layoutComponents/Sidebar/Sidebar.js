@@ -2,12 +2,12 @@
 import PropTypes from 'prop-types';
 import React, { memo, useState } from 'react';
 import classNames from 'classnames/bind';
+import { Scrollbars as CustomScrollbar } from 'react-custom-scrollbars-2';
+import { useSelector } from 'react-redux';
 
 import styles from './Sidebar.module.scss';
 import Navigation from './Navigation';
 import { SuggestedAccount, FollowingAccount } from './SuggestedAccount';
-
-import { Scrollbars as CustomScrollbar } from 'react-custom-scrollbars-2';
 import LoginNotify from './LoginNotify';
 import Discover from './Discover';
 import BorderTopContainer from '~/components/BoderTopContainer';
@@ -20,7 +20,7 @@ function Sidebar({ suggestedAcc = true, followingAcc = true }) {
     const customScrollbar = (className) => {
         return (props) => <div className={cx(className)} {...props}></div>;
     };
-    const currentUser = false;
+    const { isAuth } = useSelector((state) => state.auth);
     return (
         <div className={cx('wrapper')}>
             <div className={cx('inner-fixed')}>
@@ -37,13 +37,13 @@ function Sidebar({ suggestedAcc = true, followingAcc = true }) {
                     <div className={cx('content')}>
                         <Navigation />
                         {/* Login Notify */}
-                        <LoginNotify />
+                        {!isAuth && <LoginNotify />}
 
                         {/* Sugges Account */}
                         {suggestedAcc && <SuggestedAccount />}
 
                         {/* Followed */}
-                        {currentUser && followingAcc && <FollowingAccount />}
+                        {isAuth && followingAcc && <FollowingAccount />}
 
                         {/* Discover */}
                         <Discover />

@@ -1,8 +1,10 @@
 import PropTypes from 'prop-types';
-import { useEffect, useRef, useState, useContext } from 'react';
+import { useEffect, useRef, useState, useContext, memo } from 'react';
 import { useInView } from 'react-intersection-observer';
 import classNames from 'classnames/bind';
+import { useDispatch, useSelector } from 'react-redux';
 
+import { toggleMuted, changeMuted, changeVolume } from '~/redux/slices/videoSlice';
 import SvgIcon from '~/components/SvgIcons';
 import { iconFlag, iconMute, iconPauseVideo, iconPlayVideo, iconVolume } from '~/components/SvgIcons/IconsRepo';
 import TiktokLoading from '~/components/Loadings/TiktokLoading';
@@ -14,7 +16,7 @@ import { assetImages } from '~/assets/images';
 
 const cx = classNames.bind(styles);
 
-function VideoControl({ videoId, videoInfo }) {
+function VideoControl({ videoId, videoInfo, setThumbLoaded }) {
     // Get data from video info
     const {
         thumb_url: thumbUrl,
@@ -27,9 +29,13 @@ function VideoControl({ videoId, videoInfo }) {
     const directionVideoClass = videoWidth - videoHeight < 0 ? 'vertical' : 'horizontal';
 
     // Get data from the context
-    const { volumeState, mutedState, videoArray, priorityVideoState } = useContext(VideoContextKey);
+    const { videoArray, priorityVideoState } = useContext(VideoContextKey);
     const { videoModalState, setPropsVideoModal } = useContext(VideoModalContextKey);
     const [isVideoModalShow, videoModalShow] = videoModalState;
+
+    // Redux state
+    const dispatch = useDispatch();
+    const { volume, muted } = useSelector((state) => state.video);
 
     // STATE
     const [, setRender] = useState(false);
@@ -38,8 +44,6 @@ function VideoControl({ videoId, videoInfo }) {
     const [loading, setLoading] = useState(false);
     const [userInteracting, setUserInteracting] = useState(false);
 
-    const [volume, setVolume] = volumeState;
-    const [muted, setMuted] = mutedState;
     const [priorityVideo, setPriorityVideo] = priorityVideoState;
     // INVIEW STATE
     const [inViewRef, isInView] = useInView({ threshold: 0.5 });
@@ -130,7 +134,9 @@ function VideoControl({ videoId, videoInfo }) {
         videoArray[videoId].inView = isInView;
         // when the inview status of this video changes -> update the next video
         // (so that next video can play or stop respectively)
-        videoArray[videoId + 1]?.update?.call(this, (prev) => !prev);
+        if (videoArray[videoId + 1]?.update) {
+            videoArray[videoId + 1].update((prev) => !prev);
+        }
     };
 
     const handleTogglePlayBtn = () => {
@@ -161,12 +167,12 @@ function VideoControl({ videoId, videoInfo }) {
     };
 
     const handleVolumeBtn = () => {
-        setMuted(!muted);
+        dispatch(toggleMuted());
     };
 
     const handleResetVideo = () => {
-        // reset time
-        videoRef.current.currentTime = 0;
+        // Reload video and set the states to default
+        videoRef.current.load();
         setPlaying(false);
         setDefaultStatus(true);
         setUserInteracting(false);
@@ -183,14 +189,15 @@ function VideoControl({ videoId, videoInfo }) {
         // Set volume of video
         videoRef.current.volume = valueValid / 100;
 
-        valueValid === 0 && !muted && setMuted(true);
-        valueValid > 0 && muted && setMuted(false);
+        valueValid === 0 && !muted && dispatch(changeMuted(true));
+        valueValid > 0 && muted && dispatch(changeMuted(false));
     };
 
     const handleSetVolume = (e) => {
         const value = +e.target.value;
         const valueValid = valueValidate(value, 0, 100);
-        setVolume(valueValid / 100);
+        const action = changeVolume(valueValid / 100);
+        dispatch(action);
     };
 
     const handleOpenVideoModal = () => {
@@ -201,8 +208,6 @@ function VideoControl({ videoId, videoInfo }) {
         const propsVideoModal = {
             index: videoId,
             data: videoInfo,
-            setVolumeOrigin: setVolume,
-            setMutedOrigin: setMuted,
         };
         setPropsVideoModal(propsVideoModal);
         videoModalShow();
@@ -221,6 +226,7 @@ function VideoControl({ videoId, videoInfo }) {
                             ? assetImages.imageTransparentVertical
                             : assetImages.imageTransparentHorizontal
                     }
+                    onLoad={() => setThumbLoaded(true)}
                 />
                 <video
                     ref={videoRef}
@@ -276,4 +282,4 @@ VideoControl.propTypes = {
     isInView: PropTypes.bool,
 };
 
-export default VideoControl;
+export default memo(VideoControl);
