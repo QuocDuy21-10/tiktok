@@ -1,27 +1,33 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import classNames from 'classnames/bind';
+
 import styles from './LoginModal.module.scss';
 import { ModalWrapper } from '~/components/Modals';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconArrowLeft,
-    iconArrowToBot2,
-    iconCloseX,
-} from '~/components/SvgIcons/IconsRepo';
+import { iconArrowLeft, iconArrowToBot2, iconCloseX } from '~/components/SvgIcons/IconsRepo';
 import Button from '~/components/Button';
 import { loginModalData, registerModalData } from '~/temp/data/modals';
 
 const cx = classNames.bind(styles);
 
 function LoginModal({ handleClose }) {
+    // Redux
+    const { isAuth } = useSelector((state) => state.auth);
+
+    // State
     const [isClose, setIsClose] = useState(false);
     const [tabList, setTabList] = useState([loginModalData]);
     const [registering, setRegistering] = useState(false);
     const [fullRegisterList, setFullRegisterList] = useState(false);
 
     let currentTab = tabList[tabList.length - 1];
+    useEffect(() => {
+        isAuth && handleCloseModal();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isAuth]);
     // Handle when click close btn
     const handleCloseModal = () => {
         setIsClose(true);
@@ -61,11 +67,7 @@ function LoginModal({ handleClose }) {
     };
 
     return (
-        <ModalWrapper
-            className={cx('modal-wrapper')}
-            isClose={isClose}
-            onClose={handleClose}
-        >
+        <ModalWrapper className={cx('modal-wrapper')} isClose={isClose} onClose={handleClose}>
             {/* Close btn */}
             <button className={cx('close-btn')} onClick={handleCloseModal}>
                 <SvgIcon icon={iconCloseX} />
@@ -73,10 +75,7 @@ function LoginModal({ handleClose }) {
 
             {/* Back btn */}
             {tabList.length > 1 && (
-                <button
-                    className={cx('back-btn')}
-                    onClick={handleBackChildrenTab}
-                >
+                <button className={cx('back-btn')} onClick={handleBackChildrenTab}>
                     <SvgIcon icon={iconArrowLeft} />
                 </button>
             )}
@@ -106,10 +105,7 @@ function LoginModal({ handleClose }) {
                 )}
 
                 {registering && !fullRegisterList && tabList.length === 1 && (
-                    <div
-                        className={cx('show-full-register-list')}
-                        onClick={() => setFullRegisterList(true)}
-                    >
+                    <div className={cx('show-full-register-list')} onClick={() => setFullRegisterList(true)}>
                         <SvgIcon icon={iconArrowToBot2} />
                     </div>
                 )}
@@ -134,13 +130,8 @@ function LoginModal({ handleClose }) {
 
             {/* Footer */}
             <footer className={cx('footer')}>
-                {registering
-                    ? 'Bạn đã có tài khoản?'
-                    : 'Bạn không có tài khoản?'}
-                <span
-                    className={cx('register-btn')}
-                    onClick={registering ? handleGoToLogin : handleGoToRegister}
-                >
+                {registering ? 'Bạn đã có tài khoản?' : 'Bạn không có tài khoản?'}
+                <span className={cx('register-btn')} onClick={registering ? handleGoToLogin : handleGoToRegister}>
                     {registering ? 'Đăng nhập' : 'Đăng ký'}
                 </span>
             </footer>
