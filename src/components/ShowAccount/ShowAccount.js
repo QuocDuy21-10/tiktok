@@ -7,14 +7,7 @@ import BorderTopContainer from '~/components/BoderTopContainer';
 import AccountLoading from '~/components/Loadings/AccountLoading';
 const cx = classNames.bind(styles);
 
-function ShowAccount({
-    title,
-    accountItems,
-    hoverActivate,
-    btnTitle,
-    loading = false,
-    onClick,
-}) {
+function ShowAccount({ title, accountItems, hoverActivate, btnTitle, loading = false, onClick }) {
     const isLoad = loading || accountItems.length === 0;
     const customTippy = useRef({
         placement: 'bottom',

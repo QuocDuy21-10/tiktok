@@ -5,11 +5,12 @@ import { accountService } from '~/services';
 
 function SuggestedAccount() {
     const [accounts, setAccounts] = useState([]);
+    console.log('accounts:', accounts);
+
     const [seeAll, setSeeAll] = useState(false);
 
     // Get config
-    const { totalLoadSuggested: total, defaultShowSuggested: show } =
-        configs.accounts;
+    const { totalLoadSuggested: total, defaultShowSuggested: show } = configs.accounts;
 
     const currentItems = seeAll ? accounts : accounts.slice(0, show);
     const btnTitle = seeAll ? 'Ẩn bớt' : 'Xem tất cả';
@@ -22,7 +23,8 @@ function SuggestedAccount() {
     useEffect(() => {
         const fetchAPI = async () => {
             const result = await accountService.getSuggestedAccount(total);
-
+            console.log('API response in SuggestedAccount:', result);
+            console.log('Type of API response:', typeof result);
             setAccounts(result);
         };
 

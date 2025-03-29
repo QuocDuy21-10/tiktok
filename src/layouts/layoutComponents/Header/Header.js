@@ -17,12 +17,15 @@ import Img from '~/components/Img';
 import Search from './Search';
 import configs from '~/configs';
 import { ModalContextKey } from '~/contexts/ModalContext';
+import { NotifyContextKey } from '~/contexts/NotifyContext';
 import dataTemp from '~/temp/data';
 const cx = classNames.bind(styles);
 
 function Header() {
     // context
     const { loginModalShow, keyboardModalShow } = useContext(ModalContextKey);
+    const showNotify = useContext(NotifyContextKey);
+
     // redux
     const dispatch = useDispatch();
     const { isAuth, currentUser } = useSelector((state) => state.auth);
@@ -46,7 +49,9 @@ function Header() {
                 }
                 break;
             case 'user-logout':
-                dispatch(logout());
+                dispatch(logout()).then(() => {
+                    showNotify('Tài khoản đã đăng xuất!');
+                });
                 break;
             default:
                 // console.log(itemInfo);

@@ -212,9 +212,7 @@ function VideoModal(props) {
                         {/* Copy Link */}
 
                         <div className={cx('copy-link')}>
-                            <p className={cx('link')}>
-                                https://www.tiktok.com/@{userName}/video/{videoId}
-                            </p>
+                            <p className={cx('link')}>{window.location.href}</p>
                             <button className={cx('copy-btn')}>Sao chép liên kết</button>
                         </div>
                     </div>

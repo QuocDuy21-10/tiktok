@@ -1,6 +1,7 @@
 import { httpRequest } from '~/utils';
 
 const path = 'users/@';
+// API endpoint
 const suggestedPath = 'users/suggested';
 
 export const getSuggestedAccount = async (perPage, page = 1) => {

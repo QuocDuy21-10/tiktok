@@ -13,22 +13,19 @@ function FollowingAccount() {
     // Get config
     const { defaultShowFollowed: numOfAccount } = configs.accounts;
 
-    const currentList = seeMore
-        ? accountList
-        : accountList.slice(0, numOfAccount);
+    const currentList = seeMore ? accountList : accountList.slice(0, numOfAccount);
+    console.log('currentList:', currentList);
+    console.log('Type of currentList:', typeof currentList);
     const btnTitle = seeMore && fulled ? 'Ẩn bớt' : 'Xem thêm';
 
     useEffect(() => {
         const fetchAPI = async () => {
             setLoading(true);
-            const result = await accountService.getSuggestedAccount(
-                numOfAccount,
-                page,
-            );
+            const result = await accountService.getSuggestedAccount(numOfAccount, page);
+            console.log('API response in FollowingAccount:', result);
+            console.log('Type of API response:', typeof result);
 
-            result.length !== 0
-                ? setAccountList([...accountList, ...result])
-                : setFulled(true);
+            result.length !== 0 ? setAccountList([...accountList, ...result]) : setFulled(true);
             setLoading(false);
         };
 
@@ -54,12 +51,7 @@ function FollowingAccount() {
     return (
         // In case of not following anyone, it will not be displayed
         (page === 1 && fulled) || (
-            <ShowAccount
-                title="Tài khoản sắp follow"
-                accountItems={currentList}
-                onClick={handleClick}
-                {...options}
-            />
+            <ShowAccount title="Tài khoản sắp follow" accountItems={currentList} onClick={handleClick} {...options} />
         )
     );
 }

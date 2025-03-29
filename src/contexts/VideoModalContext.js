@@ -6,12 +6,7 @@ export const VideoModalContextKey = createContext();
 
 function VideoModalContext({ children }) {
     // Video modal
-    const {
-        VideoModalComponent,
-        videoModalState,
-        propsVideoModal,
-        setPropsVideoModal,
-    } = useVideoModal(VideoModal);
+    const { VideoModalComponent, videoModalState, propsVideoModal, setPropsVideoModal } = useVideoModal(VideoModal);
 
     const contextValue = {
         videoModalState,
@@ -21,7 +16,6 @@ function VideoModalContext({ children }) {
     return (
         <VideoModalContextKey.Provider value={contextValue}>
             {children}
-
             <VideoModalComponent />
         </VideoModalContextKey.Provider>
     );
