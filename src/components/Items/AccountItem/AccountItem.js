@@ -10,15 +10,7 @@ import ShowTick from '~/components/ShowTick';
 
 const cx = classNames.bind(styles);
 function AccountItem({ accountInfo, hoverActive = false, customTippy }) {
-    const {
-        avatar: avatarUrl,
-        nickname: username,
-        first_name: firstName,
-        last_name: lastName,
-        tick,
-        followers_count: followersCount,
-        likes_count: likeCount,
-    } = accountInfo;
+    const { avatar: avatarUrl, nickname: userName, first_name: firstName, last_name: lastName, tick } = accountInfo;
     const fullName = `${firstName} ${lastName}`;
     // default component wrap
     let CompWrapper = Fragment;
@@ -28,11 +20,7 @@ function AccountItem({ accountInfo, hoverActive = false, customTippy }) {
         CompWrapper = AccountPreview;
         const accountPopperProps = {
             classNames: cx('preview-container'),
-            avatarUrl,
-            username,
-            fullName,
-            followersCount,
-            likeCount,
+            userInfo: accountInfo,
             tick,
             customTippy,
         };
@@ -41,11 +29,11 @@ function AccountItem({ accountInfo, hoverActive = false, customTippy }) {
 
     return (
         <CompWrapper {...comProps}>
-            <Link to={`/@${username}`} className={cx('wrapper')}>
+            <Link to={`/@${userName}`} className={cx('wrapper')}>
                 <Image className={cx('avatar')} src={avatarUrl} alt={fullName} />
                 <div className={cx('body')}>
                     <h4 className={cx('username')}>
-                        {username}
+                        {userName}
                         {<ShowTick tick={tick} />}
                     </h4>
                     <p className={cx('name')}>{fullName}</p>

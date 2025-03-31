@@ -5,8 +5,6 @@ import { accountService } from '~/services';
 
 function SuggestedAccount() {
     const [accounts, setAccounts] = useState([]);
-    console.log('accounts:', accounts);
-
     const [seeAll, setSeeAll] = useState(false);
 
     // Get config
@@ -23,8 +21,6 @@ function SuggestedAccount() {
     useEffect(() => {
         const fetchAPI = async () => {
             const result = await accountService.getSuggestedAccount(total);
-            console.log('API response in SuggestedAccount:', result);
-            console.log('Type of API response:', typeof result);
             setAccounts(result);
         };
 

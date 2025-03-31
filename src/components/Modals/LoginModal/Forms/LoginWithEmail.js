@@ -18,6 +18,7 @@ function LoginWithEmail() {
     const [error, setError] = useState('');
     const [showPass, setShowPass] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [loggedIn, setLoggedIn] = useState(false);
 
     // Input state
     const [email, setEmail] = useState('');
@@ -54,6 +55,11 @@ function LoginWithEmail() {
             !error && setError('Thông tin email hoặc mật khẩu không chính xác!');
         } else {
             showNotify('Đăng nhập thành công!');
+            setLoggedIn(true);
+            // reload to reset videos data
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
         }
     };
 
@@ -104,7 +110,7 @@ function LoginWithEmail() {
                 className={cx('submit-btn', { disable: !email || !password })}
                 color
                 large
-                disable={!email || !password || loading}
+                disable={!email || !password || loading || loggedIn}
             >
                 {!loading ? 'Đăng nhập' : <FontAwesomeIcon className={cx('loading-icon')} icon={faCircleNotch} />}
             </Button>

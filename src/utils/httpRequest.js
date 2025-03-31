@@ -9,7 +9,15 @@ const getRequestOptions = (options) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { dataStorage } = useLocalStorage();
 
-    const headerOptions = options.header || {};
+    const dataAuthorization = {};
+    const headerOptions = options.headers || {};
+
+    // Get authorization
+    if (dataStorage.token) {
+        dataAuthorization.Authorization = `Bearer ${dataStorage.token}`;
+    } else if (headerOptions.Authorization) {
+        dataAuthorization.Authorization = headerOptions.Authorization;
+    }
 
     const requestOptions = {
         ...options,
@@ -18,6 +26,7 @@ const getRequestOptions = (options) => {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${dataStorage.token}`,
             ...headerOptions,
+            ...dataAuthorization,
         },
     };
 

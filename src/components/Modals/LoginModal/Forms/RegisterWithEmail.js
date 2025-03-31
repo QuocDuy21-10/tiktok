@@ -37,6 +37,7 @@ function RegisterWithEmail() {
     const [password, setPassword] = useState('');
     const [showPass, setShowPass] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [loggedIn, setLoggedIn] = useState(false);
 
     // Error state
     const [isPassError, setIsPassError] = useState(false);
@@ -168,7 +169,13 @@ function RegisterWithEmail() {
         if (action.payload.message) {
             setEmailErrorMessage('Email này hiện không khả dụng!');
         } else {
-            showNotify('Đăng ký thành công! Tài khoản của bạn hiện đang đăng nhập!');
+            showNotify('Đăng ký thành công! Tài khoản của bạn hiện đã được đăng nhập!');
+            setLoggedIn(true);
+
+            // reload to reset videos data
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
         }
     };
     const disableSubmitBtn = !email || !password || isEmailError || isPassError;
@@ -269,7 +276,7 @@ function RegisterWithEmail() {
                 className={cx('submit-btn', { disable: disableSubmitBtn })}
                 color
                 large
-                disable={disableSubmitBtn || loading}
+                disable={disableSubmitBtn || loading || loggedIn}
                 onClick={handleSubmit}
             >
                 {!loading ? 'Đăng ký' : <FontAwesomeIcon className={cx('loading-icon')} icon={faCircleNotch} />}

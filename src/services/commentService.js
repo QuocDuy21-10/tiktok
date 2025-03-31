@@ -1,7 +1,7 @@
 import { httpRequest } from '~/utils';
 import dataTemp from '~/temp/data';
 
-const getCommentPath = (videoId) => {
+const commentPath = (videoId) => {
     return `videos/${videoId}/comments`;
 };
 
@@ -14,6 +14,13 @@ const options = {
 };
 
 export const get = async (videoId) => {
-    const dataResponse = await httpRequest.get(getCommentPath(videoId), options);
+    const dataResponse = await httpRequest.get(commentPath(videoId), options);
+    return dataResponse.data;
+};
+
+export const create = async (videoId, comment = '') => {
+    const dataResponse = await httpRequest.post(commentPath(videoId), {
+        comment: comment,
+    });
     return dataResponse.data;
 };
