@@ -1,5 +1,5 @@
 .wrapper {
-    --layout-width: 1150px;
+    --layout-width: 100%;
 }
 .container {
     max-width: var(--layout-width);
@@ -17,7 +17,7 @@
     .content {
         flex: 1 1 auto;
         display: flex;
-        justify-content: flex-end;
+        justify-content: center;
 
         > * {
             flex-grow: 1;

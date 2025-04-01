@@ -1,20 +1,13 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 
-const SvgIcon = forwardRef(
-    ({ icon, size, style = {}, className, onClick }, ref) => {
-        return (
-            <i
-                ref={ref}
-                className={className}
-                style={{ lineHeight: 0, fontSize: size, ...style }}
-                onClick={onClick}
-            >
-                {icon}
-            </i>
-        );
-    },
-);
+const SvgIcon = forwardRef(({ icon, size, style = {}, className, onClick }, ref) => {
+    return (
+        <i ref={ref} className={className} style={{ lineHeight: 0, fontSize: size, ...style }} onClick={onClick}>
+            {icon}
+        </i>
+    );
+});
 
 SvgIcon.propTypes = {
     icon: PropTypes.element,
