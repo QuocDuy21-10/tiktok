@@ -5,18 +5,13 @@ import 'tippy.js/dist/tippy.css';
 import classNames from 'classnames/bind';
 
 import styles from './MenuPopper.module.scss';
-import PopperWrapper from '~/components/Popper';
+import { PopperWrapper } from '~/components/Popper';
 import MenuItem from './MenuItem';
 import MenuHeader from './MenuHeader';
 
 const cx = classNames.bind(styles);
 
-function MenuPopper({
-    children,
-    items = [],
-    handleClickMenu,
-    customsTippy = {},
-}) {
+function MenuPopper({ children, items = [], handleClickMenu, customsTippy = {} }) {
     const [menuList, setMenuList] = useState([{ data: items }]);
 
     useEffect(() => {
@@ -49,15 +44,8 @@ function MenuPopper({
                     'sub-menu-list': menuList.length > 1,
                 })}
             >
-                {menuList.length > 1 && (
-                    <MenuHeader
-                        title={menuTitle}
-                        onBack={handleBackMenuChildren}
-                    />
-                )}
-                <div className={cx('menu-item-wrapper')}>
-                    {renderMenuItems()}
-                </div>
+                {menuList.length > 1 && <MenuHeader title={menuTitle} onBack={handleBackMenuChildren} />}
+                <div className={cx('menu-item-wrapper')}>{renderMenuItems()}</div>
             </PopperWrapper>
         </nav>
     );
@@ -76,19 +64,10 @@ function MenuPopper({
             const haveChildren = !!menuItem.children;
 
             const handleClick = () => {
-                haveChildren
-                    ? handleGoMenuChildren(menuItem.children)
-                    : handleClickMenu(menuItem);
+                haveChildren ? handleGoMenuChildren(menuItem.children) : handleClickMenu(menuItem);
             };
 
-            return (
-                <MenuItem
-                    key={index}
-                    menuInfo={menuItem}
-                    onClick={handleClick}
-                    isSubMenu={menuList.length > 1}
-                />
-            );
+            return <MenuItem key={index} menuInfo={menuItem} onClick={handleClick} isSubMenu={menuList.length > 1} />;
         });
     };
 

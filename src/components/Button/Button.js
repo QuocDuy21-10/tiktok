@@ -2,6 +2,9 @@ import styles from './Button.module.scss';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames/bind';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleNotch } from '@fortawesome/free-solid-svg-icons';
+
 const cx = classNames.bind(styles);
 // to : link nội bộ
 // href: link ngoại bộ
@@ -18,6 +21,7 @@ function Button({
     medium = false,
     large = false,
     disable = false,
+    loading = false,
     to,
     href,
     leftIcon,
@@ -74,10 +78,17 @@ function Button({
     });
     return (
         <Component className={classNames} {...btnProps}>
-            {leftIcon && <span className={cx('iconClassNames')}>{leftIcon}</span>}
-            <span className={textClassNames}>{children}</span>
-            {/* Hiển thị nội dung */}
-            {rightIcon && <span className={cx('iconClassNames')}>{rightIcon}</span>}
+            {loading ? (
+                <span className={textClassNames}>
+                    <FontAwesomeIcon className={cx('loading-icon')} icon={faCircleNotch} />
+                </span>
+            ) : (
+                <>
+                    {leftIcon && <span className={iconClassNames}>{leftIcon}</span>}
+                    <span className={textClassNames}>{children}</span>
+                    {rightIcon && <span className={iconClassNames}>{rightIcon}</span>}
+                </>
+            )}
         </Component>
     );
 }
@@ -98,6 +109,7 @@ Button.propTypes = {
     leftIcon: PropTypes.node,
     rightIcon: PropTypes.node,
     disable: PropTypes.bool,
+    loading: PropTypes.bool,
     className: PropTypes.string,
     iconClassName: PropTypes.string,
     textClassName: PropTypes.string,

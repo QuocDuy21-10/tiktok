@@ -67,7 +67,7 @@ export const dele = async (path, options = {}) => {
 
         return response.data;
     } catch (err) {
-        console.log('Failed to get: ', err);
-        return err.response;
+        console.log('Failed to delete: ', err);
+        return err.response.data;
     }
 };

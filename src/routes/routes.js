@@ -17,13 +17,13 @@ const publicRoutes = [
         layout: FollowingLayout,
     },
     { path: configs.routes.profile, component: Profile, layout: FullSpace },
-    { path: configs.routes.upload, component: Upload, layout: HeaderOnly },
     { path: configs.routes.search, component: Search, layout: null },
     { path: configs.routes.search, component: SearchDetails },
     { path: configs.routes.video, component: Video },
     { path: configs.routes.hashtag, component: Hashtag, layout: FullSpace, options: { suggestedAccount: false } },
     { path: configs.routes.notFound, component: PageNotFound, layout: HeaderOnly },
 ];
+
 //2.privateRoutes: Phải đăng nhập mới vào đc
-const privateRoutes = [];
+const privateRoutes = [{ path: configs.routes.upload, component: Upload, layout: HeaderOnly }];
 export { publicRoutes, privateRoutes };

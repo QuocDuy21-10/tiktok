@@ -73,8 +73,18 @@
     border-radius: 9999px;
 }
 
-// size
+// Loading style
+.loading-icon {
+    animation: spin 1s linear infinite;
+}
 
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+// size
 .xsmall {
     &.primary {
         min-width: 0;

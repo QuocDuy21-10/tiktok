@@ -10,6 +10,9 @@ import downloadWithAmazon from './download-app/download-with-amazon.png';
 import pageNotFoundBackground from './backgrounds/page-not-found.png';
 import imageTransparentVertical from './files/image-transparent-vertical.png';
 import imageTransparentHorizontal from './files/image-transparent-horizontal.png';
+import liveIcon from './backgrounds/phone/live.svg';
+import searchIcon from './backgrounds/phone/search.svg';
+import interactiveIcon from './backgrounds/phone/interactive.svg';
 
 const assetImages = {
     logo,

@@ -4,7 +4,7 @@ import TippyHeadless from '@tippyjs/react/headless';
 import classNames from 'classnames/bind';
 
 import styles from './SharePopper.module.scss';
-import PopperWrapper from '~/components/Popper';
+import { PopperWrapper } from '~/components/Popper';
 import Button from '~/components/Button';
 import SvgIcon from '~/components/SvgIcons';
 import { iconArrowToBot } from '~/components/SvgIcons/IconsRepo';
@@ -25,19 +25,9 @@ function SharePopper({ children, data, customTippy = {}, arrowTop = false }) {
     };
 
     const handleRenderItem = (attrs) => (
-        <div
-            className={cx('share-wrapper')}
-            tabIndex="-1"
-            {...attrs}
-            onClick={(e) => e.stopPropagation()}
-        >
-            <PopperWrapper
-                className={cx('share-popper', { seeFull: showFullList })}
-            >
-                <div
-                    className={cx('arrow-popper', { arrowTop: arrowTop })}
-                    data-popper-arrow
-                />
+        <div className={cx('share-wrapper')} tabIndex="-1" {...attrs} onClick={(e) => e.stopPropagation()}>
+            <PopperWrapper className={cx('share-popper', { seeFull: showFullList })}>
+                <div className={cx('arrow-popper', { arrowTop: arrowTop })} data-popper-arrow />
                 <div className={cx('share-list')}>
                     {currentList.map((share, index) => (
                         <Button
@@ -53,10 +43,7 @@ function SharePopper({ children, data, customTippy = {}, arrowTop = false }) {
                         </Button>
                     ))}
                     {data.length > 5 && !showFullList && (
-                        <div
-                            className={cx('see-more-btn')}
-                            onClick={handleShowFull}
-                        >
+                        <div className={cx('see-more-btn')} onClick={handleShowFull}>
                             <SvgIcon icon={iconArrowToBot} size={24} />
                         </div>
                     )}

@@ -1,28 +1,12 @@
-import {
-    useState,
-    useRef,
-    useEffect,
-    useLayoutEffect,
-    memo,
-    useCallback,
-} from 'react';
-import {
-    Link,
-    useNavigate,
-    useSearchParams,
-    useLocation,
-} from 'react-router-dom';
+import { useState, useRef, useEffect, useLayoutEffect, memo, useCallback } from 'react';
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import TippyHeadless from '@tippyjs/react/headless';
 import classNames from 'classnames/bind';
 
 import styles from './Search.module.scss';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconClose,
-    iconLoading,
-    iconSearch,
-} from '~/components/SvgIcons/IconsRepo';
-import PopperWrapper from '~/components/Popper';
+import { iconClose, iconLoading, iconSearch } from '~/components/SvgIcons/IconsRepo';
+import { PopperWrapper } from '~/components/Popper';
 import SeachAccountItem from '~/components/Items/SearchAccountItem';
 import configs from '~/configs';
 import { useDebounce } from '~/hooks';
@@ -107,11 +91,7 @@ function Search() {
             <PopperWrapper className={cx('search-result__popper')}>
                 <div className={cx('search-result__title')}>Tài khoản</div>
                 {searchResult.map((accountItem, index) => (
-                    <SeachAccountItem
-                        key={index}
-                        accountInfo={accountItem}
-                        onClick={handleClearInput}
-                    />
+                    <SeachAccountItem key={index} accountInfo={accountItem} onClick={handleClearInput} />
                 ))}
                 {/* Go to search details page */}
                 <Link
@@ -138,11 +118,7 @@ function Search() {
                 interactive
                 onClickOutside={handleBlurSearch}
             >
-                <form
-                    ref={formRef}
-                    className={cx('search-container')}
-                    onSubmit={handleSubmit}
-                >
+                <form ref={formRef} className={cx('search-container')} onSubmit={handleSubmit}>
                     <input
                         type="search"
                         placeholder="Tìm kiếm tài khoản và video"
@@ -170,10 +146,7 @@ function Search() {
                             </span>
                         )}
                         {loading || (
-                            <span
-                                className={cx('clear-btn', 'lh0')}
-                                onClick={() => handleClearInput(true)}
-                            >
+                            <span className={cx('clear-btn', 'lh0')} onClick={() => handleClearInput(true)}>
                                 <SvgIcon icon={iconClose} />
                             </span>
                         )}

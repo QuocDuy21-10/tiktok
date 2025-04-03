@@ -1,8 +1,6 @@
 import { useState, useContext } from 'react';
 import classNames from 'classnames/bind';
 import { useDispatch } from 'react-redux';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleNotch } from '@fortawesome/free-solid-svg-icons';
 
 import styles from './Forms.module.scss';
 import SvgIcon from '~/components/SvgIcons';
@@ -111,8 +109,9 @@ function LoginWithEmail() {
                 color
                 large
                 disable={!email || !password || loading || loggedIn}
+                loading={loading}
             >
-                {!loading ? 'Đăng nhập' : <FontAwesomeIcon className={cx('loading-icon')} icon={faCircleNotch} />}
+                Đăng nhập
             </Button>
         </form>
     );

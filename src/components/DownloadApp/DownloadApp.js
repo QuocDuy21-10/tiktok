@@ -1,15 +1,11 @@
 import { useState, useEffect, useContext, useRef, memo } from 'react';
 import classNames from 'classnames/bind';
+
 import styles from './DownLoadApp.module.scss';
 import Button from '~/components/Button';
 import SvgIcon from '~/components/SvgIcons';
-import {
-    iconArrowToTop,
-    iconCloseX,
-    iconMobile,
-    iconPc,
-} from '~/components/SvgIcons/IconsRepo';
-import PopperWrapper from '~/components/Popper';
+import { iconArrowToTop, iconCloseX, iconMobile, iconPc } from '~/components/SvgIcons/IconsRepo';
+import { PopperWrapper } from '~/components/Popper';
 import { ModalContextKey } from '~/contexts/ModalContext';
 
 const cx = classNames.bind(styles);
@@ -74,10 +70,7 @@ function DownloadApp() {
                     })}
                 >
                     <PopperWrapper className={cx('download-content')}>
-                        <Button
-                            className={cx('download-btn')}
-                            leftIcon={<SvgIcon icon={iconPc} size={21} />}
-                        >
+                        <Button className={cx('download-btn')} leftIcon={<SvgIcon icon={iconPc} size={21} />}>
                             Tải TikTok dành cho máy tính để bàn
                         </Button>
                         <div className={cx('hr')}></div>
@@ -88,10 +81,7 @@ function DownloadApp() {
                         >
                             Tải ứng dụng TikTok
                         </Button>
-                        <button
-                            className={cx('close-btn')}
-                            onClick={handleToggleActive}
-                        >
+                        <button className={cx('close-btn')} onClick={handleToggleActive}>
                             <SvgIcon icon={iconCloseX} size={20} />
                         </button>
                     </PopperWrapper>
@@ -99,11 +89,7 @@ function DownloadApp() {
             </div>
 
             <p className={cx('scroll-to-top')}>
-                <SvgIcon
-                    className={cx('icon-scroll')}
-                    icon={iconArrowToTop}
-                    onClick={handleScrollToTop}
-                />
+                <SvgIcon className={cx('icon-scroll')} icon={iconArrowToTop} onClick={handleScrollToTop} />
             </p>
         </div>
     );
