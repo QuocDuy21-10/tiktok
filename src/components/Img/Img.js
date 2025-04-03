@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState, forwardRef } from 'react';
+import { useState, useLayoutEffect, forwardRef } from 'react';
 import classNames from 'classnames/bind';
 
 import styles from './Img.module.scss';
@@ -9,6 +9,11 @@ const cx = classNames.bind(styles);
 
 const Img = forwardRef(function ({ className, src, alt = '', fallback = assetImages.noImage, ...props }, REF) {
     const [error, setError] = useState(null);
+
+    useLayoutEffect(() => {
+        setError(null);
+    }, [src]);
+
     const handleImageError = () => {
         setError(fallback);
     };

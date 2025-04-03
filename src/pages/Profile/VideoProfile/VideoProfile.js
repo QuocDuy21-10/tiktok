@@ -73,21 +73,23 @@ function VideoProfile({ user, data }) {
         setPlayId((currentId) => {
             let nextId;
 
-            for (let i = currentId + 1; i < currentList.length; i++) {
+            if (nextId === undefined) {
+                return currentId;
+            }
+
+            for (let i = playId + 1; i < currentList.length; i++) {
                 if (!currentList[i].isDeleted) {
                     nextId = i;
                     break;
                 }
             }
 
-            if (nextId === undefined) {
-                return currentId;
-            }
             const newProps = {
                 index: nextId,
                 data: currentList[nextId],
             };
-            setPropsVideoModal({ ...propsVideoModal, ...newProps });
+            setTimeout(() => setPropsVideoModal({ ...propsVideoModal, ...newProps }));
+
             return nextId;
         });
     };
@@ -102,14 +104,17 @@ function VideoProfile({ user, data }) {
                 }
             }
 
-            if (prevId === undefined) {
-                return currentId;
-            }
             const newProps = {
                 index: prevId,
                 data: currentList[prevId],
             };
-            setPropsVideoModal({ ...propsVideoModal, ...newProps });
+
+            if (prevId === undefined) {
+                return;
+            }
+
+            setTimeout(() => setPropsVideoModal({ ...propsVideoModal, ...newProps }));
+
             return prevId;
         });
     };

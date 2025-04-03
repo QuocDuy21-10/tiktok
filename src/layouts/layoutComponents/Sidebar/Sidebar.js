@@ -110,7 +110,6 @@ function Sidebar({ suggestedAcc = true, followingAcc = true }) {
                             <p className={cx('link-list')}>
                                 <span className={cx('more')}>Thêm</span>
                             </p>
-
                             <span className={cx('more')}>© 2024 TikTok Clone</span>
                         </BorderTopContainer>
                     </div>

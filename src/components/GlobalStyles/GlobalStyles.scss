@@ -124,6 +124,8 @@ body {
     &.video-modal {
         overflow: hidden;
     }
+
+    -webkit-tap-highlight-color: transparent;
 }
 
 // Bất cứ thẻ nào có thuộc tính tabindex

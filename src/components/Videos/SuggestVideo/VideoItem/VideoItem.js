@@ -12,7 +12,7 @@ import SvgIcon from '~/components/SvgIcons';
 import { iconMusic } from '~/components/SvgIcons/IconsRepo';
 import ShowTick from '~/components/ShowTick';
 import AccountPreview from '~/components/Items/AccountItem/AccountPreview';
-import VideoControl from '../VideoControl';
+import VideoControl from './VideoControl';
 import HashtagFilter from '~/components/Filters/HashtagFilter';
 import { VideoContextKey } from '~/contexts/VideoContext';
 import { VideoModalContextKey } from '~/contexts/VideoModalContext';
@@ -132,10 +132,10 @@ function VideoItem({ videoId, videoInfo }) {
                     </p>
 
                     {/* Music info */}
-                    <a href="#" className={cx('music-info')}>
+                    <Link to={'/music'} className={cx('music-info')} target="_blank">
                         <SvgIcon className={cx('icon-music')} icon={iconMusic} />
                         {musicInfo || `Nhạc nền - ${firstName} ${lastName}`}
-                    </a>
+                    </Link>
                 </div>
 
                 <div className={cx('video-player')}>

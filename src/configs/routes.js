@@ -7,6 +7,7 @@ const routes = {
     live: '/live',
     notFound: '*',
     video: '/video/:id',
+    music: '/music',
     hashtag: '/hashtag/:tag',
 };
 

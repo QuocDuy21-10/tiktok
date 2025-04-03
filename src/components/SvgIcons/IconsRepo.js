@@ -1,11 +1,5 @@
 export const iconLogo = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        viewBox="0 0 118 30"
-        width="118"
-        height="42"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 118 30" width="118" height="42">
         <path
             fill="#25F4EE"
             d="M9.875 11.842v-1.119A8.836 8.836 0 008.7 10.64c-4.797-.006-8.7 3.9-8.7 8.707a8.706 8.706 0 003.718 7.135A8.675 8.675 0 011.38 20.55c0-4.737 3.794-8.598 8.495-8.707z"
@@ -41,13 +35,7 @@ export const iconLogo = (
     </svg>
 );
 export const iconSearch = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -57,13 +45,7 @@ export const iconSearch = (
 );
 
 export const iconClose = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -73,13 +55,7 @@ export const iconClose = (
 );
 
 export const iconSeeMore = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -89,13 +65,7 @@ export const iconSeeMore = (
 );
 
 export const iconSeeMoreHorizontal = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -105,13 +75,7 @@ export const iconSeeMoreHorizontal = (
 );
 
 export const iconPlus = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -121,13 +85,7 @@ export const iconPlus = (
 );
 
 export const iconHouse = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -137,13 +95,7 @@ export const iconHouse = (
 );
 
 export const iconHouseRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -153,13 +105,7 @@ export const iconHouseRegular = (
 );
 
 export const iconFriend = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M25.5 17C25.5 21.1421 22.1421 24.5 18 24.5C13.8579 24.5 10.5 21.1421 10.5 17C10.5 12.8579 13.8579 9.5 18 9.5C22.1421 9.5 25.5 12.8579 25.5 17Z"></path>
         <path d="M7.10396 34.7906C8.78769 30.2189 12.8204 27 18.0009 27C23.1818 27 27.2107 30.2213 28.8958 34.7898C29.3075 35.906 28.6141 37 27.5 37H8.5C7.38629 37 6.69289 35.9067 7.10396 34.7906Z"></path>
         <path d="M40.6308 37H32C31.2264 34.1633 30.0098 31.5927 28.144 29.7682C29.5384 28.9406 31.1829 28.5 33 28.5C37.239 28.5 40.536 30.8992 41.9148 35.0108C42.2516 36.0154 41.5423 37 40.6308 37Z"></path>
@@ -168,13 +114,7 @@ export const iconFriend = (
 );
 
 export const inconFriendRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -194,13 +134,7 @@ export const inconFriendRegular = (
 );
 
 export const iconLive = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M6.5 17.5714C6.5 14.7292 8.86029 12.5 11.6782 12.5H27.8621C30.6799 12.5 33.0402 14.7292 33.0402 17.5714V18.6843L36.745 15.9435C37.6399 15.2815 38.8324 15.1731 39.8318 15.6537C40.8365 16.1369 41.5 17.1486 41.5 18.2857V29.7143C41.5 30.8514 40.8365 31.8631 39.8318 32.3463C38.8324 32.8269 37.6399 32.7185 36.745 32.0565L33.0402 29.3158V30.4286C33.0402 33.2708 30.6799 35.5 27.8621 35.5H11.6782C8.86029 35.5 6.5 33.2708 6.5 30.4286V17.5714Z"></path>
         <path
             d="M23.25 23.134C23.9167 23.5189 23.9167 24.4811 23.25 24.866L17.25 28.3301C16.5833 28.715 15.75 28.2339 15.75 27.4641L15.75 20.5359C15.75 19.7661 16.5833 19.285 17.25 19.6699L23.25 23.134Z"
@@ -210,13 +144,7 @@ export const iconLive = (
 );
 
 export const iconLiveRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -227,13 +155,7 @@ export const iconLiveRegular = (
 );
 
 export const iconLanguge = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -243,13 +165,7 @@ export const iconLanguge = (
 );
 
 export const iconQuestion = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -259,13 +175,7 @@ export const iconQuestion = (
 );
 
 export const iconKeyboard = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -275,13 +185,7 @@ export const iconKeyboard = (
 );
 
 export const iconPlane = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -291,13 +195,7 @@ export const iconPlane = (
 );
 
 export const iconMessage = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -307,13 +205,7 @@ export const iconMessage = (
 );
 
 export const iconCircleCheck = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="24" fill="#20D5EC"></circle>
         <path
             fillRule="evenodd"
@@ -325,13 +217,7 @@ export const iconCircleCheck = (
 );
 
 export const iconShareRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             d="M12.5546 8.35111L13.3171 8.16468V7.37972V3.50006L21.4998 12.0001L13.3171 20.5001V16.3738V15.3664L12.3098 15.3738C8.838 15.3994 5.4275 17.0466 2.49983 19.5882C2.54612 19.2536 2.67769 18.641 2.94391 17.8329C3.3786 16.5132 4.01326 15.1988 4.88691 13.971C6.71045 11.4083 9.24414 9.16046 12.5546 8.35111Z"
             stroke="currentColor"
@@ -341,13 +227,7 @@ export const iconShareRegular = (
 );
 
 export const iconShareMini = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -357,13 +237,7 @@ export const iconShareMini = (
 );
 
 export const iconArrowToTop = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -374,13 +248,7 @@ export const iconArrowToTop = (
 );
 
 export const iconLogout = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -390,13 +258,7 @@ export const iconLogout = (
 );
 
 export const iconSetting = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -406,13 +268,7 @@ export const iconSetting = (
 );
 
 export const iconProfile = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -422,13 +278,7 @@ export const iconProfile = (
 );
 
 export const iconArrowLeft = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -438,13 +288,7 @@ export const iconArrowLeft = (
 );
 
 export const iconLoading = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -454,13 +298,7 @@ export const iconLoading = (
 );
 
 export const iconTiktokCoin = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -475,13 +313,7 @@ export const iconTiktokCoin = (
 );
 
 export const iconTiktokLive = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -496,13 +328,7 @@ export const iconTiktokLive = (
 );
 
 export const iconTick = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="24" fill="currentColor"></circle>
         <path
             fillRule="evenodd"
@@ -514,13 +340,7 @@ export const iconTick = (
 );
 
 export const iconTag = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -530,13 +350,7 @@ export const iconTag = (
 );
 
 export const iconMusic = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -546,13 +360,7 @@ export const iconMusic = (
 );
 
 export const iconHeart = (
-    <svg
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        width="1em"
-        height="1em"
-    >
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="1em" height="1em">
         <g>
             <path
                 fillRule="evenodd"
@@ -572,13 +380,7 @@ export const iconHeart = (
 );
 
 export const iconHeartRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -588,13 +390,7 @@ export const iconHeartRegular = (
 );
 
 export const iconComment = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -604,12 +400,7 @@ export const iconComment = (
 );
 
 export const iconShare = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -620,13 +411,7 @@ export const iconShare = (
 );
 
 export const iconPauseVideo = (
-    <svg
-        viewBox="0 0 48 48"
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-        fill="#fff"
-    >
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="#fff">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -635,26 +420,14 @@ export const iconPauseVideo = (
     </svg>
 );
 export const iconPlayVideo = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="#fff"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="#fff" xmlns="http://www.w3.org/2000/svg">
         <path d="M8 6C8 5.44771 8.44772 5 9 5H17C17.5523 5 18 5.44772 18 6V42C18 42.5523 17.5523 43 17 43H9C8.44772 43 8 42.5523 8 42V6Z"></path>
         <path d="M30 6C30 5.44771 30.4477 5 31 5H39C39.5523 5 40 5.44772 40 6V42C40 42.5523 39.5523 43 39 43H31C30.4477 43 30 42.5523 30 42V6Z"></path>
     </svg>
 );
 
 export const iconPlayRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="#fff"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="#fff" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -663,13 +436,7 @@ export const iconPlayRegular = (
     </svg>
 );
 export const iconVolume = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="#fff"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="#fff" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -679,13 +446,7 @@ export const iconVolume = (
 );
 
 export const iconMute = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="#fff"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="#fff" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -695,13 +456,7 @@ export const iconMute = (
 );
 
 export const iconPc = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 21 19"
-        width="1em"
-        height="1em"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 21 19" width="1em" height="1em">
         <path
             fill="currentColor"
             d="M12.601 17h2.52a.84.84 0 110 1.68h-9.24a.84.84 0 110-1.68h2.1v-2.1h-6.3A1.682 1.682 0 010 13.22V1.88C0 .952.754.199 1.68.199h17.642c.927 0 1.68.753 1.68 1.68V13.22c0 .927-.753 1.68-1.68 1.68h-6.72V17zm-.84 0v-2.1h-2.94V17h2.94zM1.681 1.88v11.34h17.641V1.88H1.68z"
@@ -710,13 +465,7 @@ export const iconPc = (
 );
 
 export const iconMobile = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -726,13 +475,7 @@ export const iconMobile = (
 );
 
 export const iconCloseX = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -744,13 +487,7 @@ export const iconCloseX = (
 // Icons Share
 
 export const iconEmbed = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -768,13 +505,7 @@ export const iconEmbed = (
 );
 
 export const iconPlaneShare = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -791,13 +522,7 @@ export const iconPlaneShare = (
 );
 
 export const iconFacebookShare = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             d="M24 47C36.7025 47 47 36.7025 47 24C47 11.2975 36.7025 1 24 1C11.2975 1 1 11.2975 1 24C1 36.7025 11.2975 47 24 47Z"
             fill="white"
@@ -810,13 +535,7 @@ export const iconFacebookShare = (
 );
 
 export const iconWhatsApp = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -833,13 +552,7 @@ export const iconWhatsApp = (
 );
 
 export const iconLink = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -854,13 +567,7 @@ export const iconLink = (
 );
 
 export const iconLinkRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -870,13 +577,7 @@ export const iconLinkRegular = (
 );
 
 export const iconTwitter = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -893,13 +594,7 @@ export const iconTwitter = (
 );
 
 export const iconLinkedIn = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="24" fill="#0A66C2"></circle>
         <path
             d="M25.2775 21.8588C25.5235 21.4456 25.8234 21.067 26.1692 20.7329C26.6685 20.2507 27.2585 19.8724 27.9051 19.6199C28.5518 19.3675 29.2421 19.246 29.936 19.2625C31.0487 19.2625 32.1351 19.3862 33.1478 19.8886C34.6419 20.6251 35.3363 21.9324 35.6888 23.4765C35.9239 24.6175 36.0298 25.7813 36.0044 26.946C36.0044 29.7685 36.0044 32.5909 36.0044 35.416C36.0044 35.6633 35.9387 35.7317 35.6914 35.729C34.242 35.729 32.7979 35.7159 31.3433 35.729C31.0803 35.729 31.0119 35.6659 31.0145 35.4029C31.025 32.7251 31.025 30.0482 31.0145 27.3722C31.0217 26.806 30.9679 26.2407 30.854 25.686C30.5252 24.1867 29.5835 23.5002 28.0553 23.6527C26.527 23.8053 25.6879 24.6891 25.4827 26.3384C25.4319 26.7652 25.4073 27.1948 25.409 27.6247C25.409 30.2183 25.409 32.8093 25.409 35.4029C25.409 35.6659 25.3354 35.7317 25.0776 35.729C23.6177 35.7159 22.1578 35.729 20.6979 35.729C20.4586 35.729 20.4033 35.6607 20.4033 35.4292C20.4033 30.2735 20.4033 25.1196 20.4033 19.9675C20.4033 19.7044 20.4849 19.6571 20.7242 19.6571C22.1105 19.6571 23.4967 19.6702 24.883 19.6571C25.146 19.6571 25.1986 19.7386 25.1933 19.978C25.1802 20.5935 25.1933 21.209 25.1933 21.8193L25.2775 21.8588Z"
@@ -917,13 +612,7 @@ export const iconLinkedIn = (
 );
 
 export const iconTelegram = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             d="M24 48C37.2548 48 48 37.2548 48 24C48 10.7452 37.2548 0 24 0C10.7452 0 0 10.7452 0 24C0 37.2548 10.7452 48 24 48Z"
             fill="#37AEE2"
@@ -944,13 +633,7 @@ export const iconTelegram = (
 );
 
 export const iconEmail = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -967,13 +650,7 @@ export const iconEmail = (
 );
 
 export const iconLine = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1004,13 +681,7 @@ export const iconLine = (
 );
 
 export const iconPinterest = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             d="M24.0173 3C12.4102 3 3 12.3947 3 23.9827C3 32.8766 8.53541 40.4753 16.3542 43.5321C16.1639 41.8742 16.0082 39.3183 16.4234 37.5049C16.8039 35.8643 18.8797 27.074 18.8797 27.074C18.8797 27.074 18.257 25.8133 18.257 23.9655C18.257 21.0469 19.9522 18.8709 22.0626 18.8709C23.8616 18.8709 24.7265 20.2179 24.7265 21.824C24.7265 23.6201 23.5848 26.3141 22.9794 28.8183C22.4777 30.9079 24.0345 32.6176 26.093 32.6176C29.8294 32.6176 32.7009 28.6801 32.7009 23.0156C32.7009 17.9901 29.0856 14.4844 23.9135 14.4844C17.9283 14.4844 14.4168 18.9572 14.4168 23.5855C14.4168 25.3816 15.1087 27.3158 15.9736 28.3692C16.1466 28.5765 16.1639 28.7664 16.112 28.9737C15.9563 29.6299 15.5931 31.0633 15.5239 31.3569C15.4374 31.7368 15.2125 31.8232 14.8146 31.6332C12.1853 30.4071 10.542 26.5905 10.542 23.4992C10.542 16.8849 15.3509 10.8059 24.4324 10.8059C31.7149 10.8059 37.3887 15.9868 37.3887 22.9293C37.3887 30.1653 32.822 35.9852 26.4909 35.9852C24.3632 35.9852 22.3566 34.8799 21.682 33.5674C21.682 33.5674 20.6268 37.574 20.3673 38.5584C19.9003 40.389 18.6202 42.6686 17.7553 44.0674C19.7273 44.6719 21.8031 45 23.9827 45C35.5897 45 44.9999 35.6053 44.9999 24.0173C45.0345 12.3947 35.6243 3 24.0173 3Z"
             fill="#E60019"
@@ -1019,13 +690,7 @@ export const iconPinterest = (
 );
 
 export const iconArrowToBot = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1035,13 +700,7 @@ export const iconArrowToBot = (
 );
 
 export const iconFlag = (
-    <svg
-        viewBox="0 0 48 48"
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-        fill="currentColor"
-    >
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1051,13 +710,7 @@ export const iconFlag = (
 );
 
 export const iconQR = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1067,13 +720,7 @@ export const iconQR = (
 );
 
 export const iconUser = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1083,13 +730,7 @@ export const iconUser = (
 );
 
 export const iconBigUser = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 72 72"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 72 72" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1100,13 +741,7 @@ export const iconBigUser = (
 );
 
 export const iconApple = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        viewBox="0 0 48 48"
-        width="1em"
-        height="1em"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 48 48" width="1em" height="1em">
         <path
             fillRule="evenodd"
             d="M32.54 4c.278 2.368-.73 4.699-2.203 6.412-1.537 1.687-3.999 2.978-6.395 2.811-.312-2.276.9-4.697 2.26-6.174C27.739 5.372 30.406 4.09 32.539 4zm7.844 13.647c-.276.153-4.7 2.614-4.65 7.625.055 6.058 5.697 8.059 5.766 8.08-.034.14-.883 2.89-2.999 5.68-1.768 2.458-3.621 4.86-6.56 4.905-1.399.03-2.342-.345-3.326-.734-1.026-.407-2.095-.831-3.77-.831-1.773 0-2.89.437-3.966.86-.932.364-1.833.717-3.104.766-2.801.097-4.94-2.624-6.772-5.06-3.659-4.97-6.51-14.01-2.689-20.159 1.851-3.016 5.23-4.96 8.837-5.011 1.59-.031 3.114.538 4.45 1.038 1.02.381 1.932.722 2.678.722.657 0 1.543-.328 2.576-.709 1.628-.601 3.62-1.336 5.648-1.137 1.387.036 5.338.508 7.887 3.962l-.006.003z"
@@ -1116,13 +751,7 @@ export const iconApple = (
 );
 
 export const iconGoogle = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1151,13 +780,7 @@ export const iconGoogle = (
 );
 
 export const iconKakaoTalk = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1176,13 +799,7 @@ export const iconKakaoTalk = (
 );
 
 export const iconInstagram = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1243,13 +860,7 @@ export const iconInstagram = (
 );
 
 export const iconEyeShow = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 20 20"
-        width="1em"
-        height="1em"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" width="1em" height="1em">
         <g
             stroke="currentColor"
             strokeLinecap="round"
@@ -1265,13 +876,7 @@ export const iconEyeShow = (
 );
 
 export const iconEyeHide = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 20 20"
-        width="1em"
-        height="1em"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" width="1em" height="1em">
         <g
             stroke="currentColor"
             strokeLinecap="round"
@@ -1286,13 +891,7 @@ export const iconEyeHide = (
 );
 
 export const iconWarning = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="rgba(254, 44, 85, 1.0)"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="rgba(254, 44, 85, 1.0)" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1302,13 +901,7 @@ export const iconWarning = (
 );
 
 export const iconArrowToBot2 = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1318,13 +911,7 @@ export const iconArrowToBot2 = (
 );
 
 export const iconTickBox = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 16 12"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 16 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1334,13 +921,7 @@ export const iconTickBox = (
 );
 
 export const iconFollow = (
-    <svg
-        width="16"
-        height="16"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="16" height="16" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1350,13 +931,7 @@ export const iconFollow = (
 );
 
 export const iconScanQR = (
-    <svg
-        width="16"
-        height="16"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="16" height="16" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1366,13 +941,7 @@ export const iconScanQR = (
 );
 
 export const iconKeyboardArrowTop = (
-    <svg
-        width="24"
-        height="24"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M25.2809 18.7113C24.641 17.8563 23.359 17.8563 22.7191 18.7113L15.9152 27.8012C15.1256 28.8562 15.8784 30.36 17.1962 30.36L30.8038 30.36C32.1216 30.36 32.8744 28.8562 32.0848 27.8012L25.2809 18.7113Z"></path>
         <path
             fillRule="evenodd"
@@ -1383,13 +952,7 @@ export const iconKeyboardArrowTop = (
 );
 
 export const iconKeyboardArrowBottom = (
-    <svg
-        width="24"
-        height="24"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M22.7191 30.6487C23.359 31.5037 24.641 31.5037 25.2809 30.6487L32.0848 21.5588C32.8744 20.5038 32.1216 19 30.8038 19H17.1962C15.8784 19 15.1256 20.5038 15.9152 21.5588L22.7191 30.6487Z"></path>
         <path
             fillRule="evenodd"
@@ -1400,13 +963,7 @@ export const iconKeyboardArrowBottom = (
 );
 
 export const iconKeyboardL = (
-    <svg
-        width="24"
-        height="24"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M31.5 33C31.5 33.5523 31.0523 34 30.5 34H20.5C19.3954 34 18.5 33.1046 18.5 32V15C18.5 14.4477 18.9477 14 19.5 14H21.5C22.0523 14 22.5 14.4477 22.5 15V30H30.5C31.0523 30 31.5 30.4477 31.5 31V33Z"></path>
         <path
             fillRule="evenodd"
@@ -1417,13 +974,7 @@ export const iconKeyboardL = (
 );
 
 export const iconKeyboardM = (
-    <svg
-        width="24"
-        height="24"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M15 14C14.4477 14 14 14.4478 14 15V33C14 33.5523 14.4477 34 15 34H17C17.5523 34 18 33.5523 18 33V21L21.9562 33.3061C22.0891 33.7196 22.4738 34 22.9082 34H25.0911C25.5255 34 25.9102 33.7196 26.0431 33.3061L30 21V33C30 33.5523 30.4477 34 31 34H33C33.5523 34 34 33.5523 34 33V15C34 14.4477 33.5523 14 33 14L29.7129 14.0001C29.2863 14.0001 28.9067 14.2707 28.7676 14.6741L24 28.5L19.2324 14.6741C19.0933 14.2707 18.7137 14.0001 18.287 14.0001L15 14Z"></path>
         <path
             fillRule="evenodd"
@@ -1434,13 +985,7 @@ export const iconKeyboardM = (
 );
 
 export const iconMoon = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1450,13 +995,7 @@ export const iconMoon = (
 );
 
 export const iconLock = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1466,13 +1005,7 @@ export const iconLock = (
 );
 
 export const iconLockRegular = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1482,13 +1015,7 @@ export const iconLockRegular = (
 );
 
 export const iconBlock = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 16 16"
-        width="1em"
-        height="1em"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" width="1em" height="1em">
         <path
             fill="currentColor"
             fillRule="evenodd"
@@ -1501,13 +1028,7 @@ export const iconBlock = (
 );
 
 export const iconErrorStyle = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 72 72"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 72 72" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1517,13 +1038,7 @@ export const iconErrorStyle = (
 );
 
 export const iconHashtag = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 72 72"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 72 72" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1550,13 +1065,7 @@ export const iconTickSmall = (
 );
 
 export const iconEmoji = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1581,12 +1090,7 @@ export const iconEmoji = (
 );
 
 export const iconNote = (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-        fill="currentColor"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor">
         <path
             fill="currentColor"
             fillRule="evenodd"
@@ -1614,13 +1118,7 @@ export const iconFollowed = (
 );
 
 export const iconEdit = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1631,13 +1129,7 @@ export const iconEdit = (
 );
 
 export const iconRecycleBin = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1647,13 +1139,7 @@ export const iconRecycleBin = (
 );
 
 export const iconSmallArrow = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1663,13 +1149,7 @@ export const iconSmallArrow = (
 );
 
 export const iconTextWarning = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 48 48"
-        fill="red"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 48 48" fill="red" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1679,13 +1159,7 @@ export const iconTextWarning = (
 );
 
 export const iconTickCircle = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1736,13 +1210,7 @@ export const iconAddBlur = (
 );
 
 export const iconSplit = (
-    <svg
-        width="16"
-        height="12"
-        viewBox="0 0 16 12"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1753,104 +1221,13 @@ export const iconSplit = (
 );
 
 export const iconCut = (
-    <svg
-        fill="currentColor"
-        viewBox="0 0 48 48"
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-    >
+    <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em">
         <path d="m13 2.5 11 16.21L35 2.5c1.17.83 3 3.3 1 6.5 0 0-6.04 9.69-8.84 14.37L31 29.02c3.7-2.77 8.82-1.27 11.58 2.48 2.8 3.8 2.82 9.41-.9 12.35-3.73 2.94-8.94 1.45-11.75-2.35-2.02-2.74-2.6-6.42-1.36-9.36L24 25.5l-4.56 6.64c1.23 2.94.66 6.61-1.37 9.35-2.81 3.81-8.04 5.3-11.77 2.36-3.74-2.94-3.72-8.54-.9-12.34 2.76-3.75 7.88-5.26 11.6-2.49l3.84-5.65A1261.7 1261.7 0 0 0 12 9c-2-3.2-.17-5.67 1-6.5Zm20.2 29.87c-1.52 1.2-2 4.1-.13 6.65 1.87 2.54 4.7 2.82 6.23 1.61 1.53-1.2 2.02-4.1.14-6.65-1.87-2.54-4.7-2.82-6.23-1.61Zm-18.41 0c-1.54-1.22-4.38-.93-6.26 1.61-1.87 2.54-1.4 5.44.14 6.65 1.54 1.22 4.38.93 6.26-1.61s1.4-5.44-.14-6.65Z"></path>
     </svg>
 );
 
-export const signature = (
-    <svg
-        version="1.0"
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-        viewBox="0 0 500.000000 150.000000"
-        preserveAspectRatio="xMidYMid meet"
-    >
-        <g
-            transform="translate(0.000000,150.000000) scale(0.100000,-0.100000)"
-            fill="currentColor"
-            stroke="none"
-        >
-            <path
-                d="M1954 872 c-31 -47 -63 -96 -71 -109 -8 -13 -13 -23 -10 -23 3 0 22
-27 43 60 22 33 42 60 45 60 4 0 4 -20 2 -44 -10 -84 33 -196 75 -196 13 0 13
-2 -3 13 -10 8 -15 19 -11 25 3 5 0 12 -6 14 -23 8 -16 165 10 222 26 58 26 53
-2 59 -16 4 -30 -11 -76 -81z"
-            />
-            <path
-                d="M2178 933 c-20 -23 -91 -139 -112 -184 -9 -19 -11 -26 -4 -15 84 124
-138 209 135 212 -2 2 -11 -4 -19 -13z"
-            />
-            <path
-                d="M2482 933 c-47 -23 -135 -151 -172 -251 -16 -41 -7 -52 12 -15 55
-107 116 193 163 228 58 45 75 23 29 -37 l-26 -33 31 33 c33 35 41 76 15 86
--19 7 -13 9 -52 -11z"
-            />
-            <path
-                d="M3041 815 c-29 -47 -37 -54 -57 -49 -35 9 -69 -3 -108 -36 -34 -31
--38 -56 -13 -87 11 -15 53 -17 61 -4 3 5 -2 8 -12 7 -30 -2 -26 39 8 78 40 45
-70 48 70 7 0 -17 -4 -32 -8 -35 -4 -2 -9 -24 -9 -48 -1 -40 -1 -41 6 -11 12
-47 48 112 90 163 54 65 56 70 29 70 -18 0 -32 -13 -57 -55z"
-            />
-            <path d="M2585 809 c-4 -6 -4 -13 -1 -16 8 -8 36 5 36 17 0 13 -27 13 -35 -1z" />
-            <path
-                d="M3080 765 c-7 -9 -10 -25 -6 -41 6 -23 0 -35 -36 -73 l-43 -46 44 41
-43 41 23 -23 c13 -13 30 -24 37 -24 10 0 10 2 1 8 -6 4 -17 21 -23 37 -11 28
--9 32 27 64 l38 34 -37 -27 c-37 -26 -43 -24 -39 12 2 17 -14 15 -29 -3z"
-            />
-            <path
-                d="M2134 738 c-23 -22 -35 -43 -37 -63 -2 -27 1 -30 28 -32 17 -1 22 1
-13 3 -27 8 -22 23 26 70 40 41 76 57 76 34 0 -5 -17 -41 -37 -81 -44 -83 -103
--149 -135 -149 -12 0 -19 -3 -15 -6 12 -12 57 6 93 38 19 17 58 65 85 107 l50
-75 -23 18 c-37 28 -83 23 -124 -14z"
-            />
-            <path
-                d="M2412 762 c15 -6 14 -12 -13 -51 -33 -50 -33 -64 0 -69 14 -2 21 0
-17 7 -4 6 3 29 14 52 25 47 20 69 -12 68 -19 0 -20 -2 -6 -7z"
-            />
-            <path
-                d="M2652 735 c-32 -29 -38 -39 -34 -65 4 -25 9 -30 31 -29 14 0 20 3 14
-6 -7 2 -13 10 -13 17 0 23 62 86 93 95 l32 9 -42 1 c-36 1 -50 -5 -81 -34z"
-            />
-            <path
-                d="M2505 718 c-22 -23 -33 -37 -24 -30 13 10 15 7 11 -18 -4 -26 -1 -30
-20 -30 21 0 24 4 21 23 -2 12 5 39 15 60 27 50 7 48 -43 -5z"
-            />
-            <path
-                d="M2750 717 c-32 -40 -29 -77 5 -77 13 0 27 4 30 10 3 6 -1 7 -9 4 -23
--9 -20 18 5 50 11 14 17 30 14 36 -10 15 -18 11 -45 -23z"
-            />
-            <path
-                d="M1850 710 c-6 -11 -8 -20 -6 -20 3 0 10 9 16 20 6 11 8 20 6 20 -3 0
--10 -9 -16 -20z"
-            />
-            <path
-                d="M1820 660 c-6 -11 -8 -20 -6 -20 3 0 10 9 16 20 6 11 8 20 6 20 -3 0
--10 -9 -16 -20z"
-            />
-            <path
-                d="M2169 663 c-13 -16 -12 -17 4 -4 16 13 21 21 13 21 -2 0 -10 -8 -17
--17z"
-            />
-        </g>
-    </svg>
-);
-
 export const iconBigMusic = (
-    <svg
-        width="1em"
-        height="1em"
-        viewBox="0 0 72 72"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="1em" height="1em" viewBox="0 0 72 72" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1860,13 +1237,7 @@ export const iconBigMusic = (
 );
 
 export const iconUpload = (
-    <svg
-        width="40"
-        height="29"
-        viewBox="0 0 40 29"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="40" height="29" viewBox="0 0 40 29" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -1878,13 +1249,7 @@ export const iconUpload = (
 );
 
 export const iconThunk = (
-    <svg
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
             fillRule="evenodd"
             clipRule="evenodd"

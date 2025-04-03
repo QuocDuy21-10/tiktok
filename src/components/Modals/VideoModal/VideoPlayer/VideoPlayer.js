@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames/bind';
 import { useSelector, useDispatch } from 'react-redux';
 
@@ -41,18 +41,23 @@ function VideoPlayer({ index, data = {}, handleClose, handlePrevVideo, handleNex
     const volumeBarRef = useRef();
     const volumeDotRef = useRef();
 
-    useEffect(() => {
+    // When the video has been deleted
+    useLayoutEffect(() => {
         if (isDeleted) {
-            videoRef.current.pause();
+            setPlaying(false);
+            handleNextVideo();
             return;
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isDeleted]);
 
+    useEffect(() => {
         playing
             ? videoRef.current.play().catch((err) => {
                   err.code !== 20 && console.error(err);
               })
             : videoRef.current.pause();
-    }, [playing, isDeleted]);
+    }, [playing]);
 
     useEffect(() => {
         videoRef.current.muted = muted;
@@ -297,7 +302,7 @@ function VideoPlayer({ index, data = {}, handleClose, handlePrevVideo, handleNex
                 </div>
             )}
 
-            {!playing && (
+            {!playing && !isDeleted && (
                 <span className={cx('play-icon')}>
                     <SvgIcon icon={iconPauseVideo} size={70} />
                 </span>
