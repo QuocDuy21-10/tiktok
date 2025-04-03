@@ -27,6 +27,9 @@ const assetImages = {
     downloadWithAppstore,
     downloadWithAmazon,
     pageNotFoundBackground,
+    searchIcon,
+    interactiveIcon,
+    liveIcon,
 };
 
 export default assetImages;
