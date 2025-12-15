@@ -99,7 +99,7 @@ function InteractiveVideo({ isAuth, handleOpenVideoModal, videoInfo }) {
                     <div className={cx('item-icon')}>
                         <SvgIcon icon={iconShare} />
                     </div>
-                    <strong className={cx('item-count')}>{videoInfo.shares_count || 'Chia sẻ'}</strong>
+                    <strong className={cx('item-count')}>{videoInfo.shares_count || 0}</strong>
                 </label>
             </SharePopper>
         </div>

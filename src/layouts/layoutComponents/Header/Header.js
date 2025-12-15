@@ -8,7 +8,6 @@ import { useNavigate } from 'react-router-dom';
 
 import { logout } from '~/redux/slices/authSlice';
 import styles from './Header.module.scss';
-// import { assetImages } from '~/assets/images';
 import SvgIcon from '~/components/SvgIcons';
 import { iconLogo, iconMessage, iconPlane, iconPlus, iconSeeMore } from '~/components/SvgIcons/IconsRepo';
 import Button from '~/components/Button';
