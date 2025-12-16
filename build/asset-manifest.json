@@ -1,0 +1,34 @@
+{
+  "files": {
+    "main.css": "/tiktok/static/css/main.029a4d76.css",
+    "main.js": "/tiktok/static/js/main.cba87a2a.js",
+    "static/js/206.62dd34ad.chunk.js": "/tiktok/static/js/206.62dd34ad.chunk.js",
+    "static/media/loginWithQRGuideDark.gif": "/tiktok/static/media/loginWithQRGuideDark.abfde5cde0e6e5dd8d60.gif",
+    "static/media/loginWithQRGuide.gif": "/tiktok/static/media/loginWithQRGuide.ff9c987d0c494fb85fc5.gif",
+    "static/media/page-not-found.png": "/tiktok/static/media/page-not-found.532e06c8382fb6011df0.png",
+    "static/media/TikTokDisplayFont-Bold.woff2": "/tiktok/static/media/TikTokDisplayFont-Bold.b191c0620e8c9617ea10.woff2",
+    "static/media/TikTokFont-Bold.woff2": "/tiktok/static/media/TikTokFont-Bold.145f211a356fce76072d.woff2",
+    "static/media/TikTokDisplayFont-Semibold.woff2": "/tiktok/static/media/TikTokDisplayFont-Semibold.6d304bc13296116e94fd.woff2",
+    "static/media/TikTokFont-Semibold.woff2": "/tiktok/static/media/TikTokFont-Semibold.0a3262809350126554ad.woff2",
+    "static/media/TikTokFont-Regular.woff2": "/tiktok/static/media/TikTokFont-Regular.0ca75da985ad7821cbde.woff2",
+    "static/media/download-with-microsorf.png": "/tiktok/static/media/download-with-microsorf.9b801ed8956ce0ccaa59.png",
+    "static/media/no-image.png": "/tiktok/static/media/no-image.fad5778f55d57d639c06.png",
+    "static/media/download-with-googleplay.png": "/tiktok/static/media/download-with-googleplay.aad4cf019ad24d79d61c.png",
+    "static/media/download-with-appstore.png": "/tiktok/static/media/download-with-appstore.28e2dd1722c40076499f.png",
+    "static/media/download-with-amazon.png": "/tiktok/static/media/download-with-amazon.554028fc86107d8f36c4.png",
+    "static/media/interactive.svg": "/tiktok/static/media/interactive.8fa90e2679f5d9b8d42b55ff1f64a819.svg",
+    "static/media/live.svg": "/tiktok/static/media/live.8475fdb25f864e04947df3a1572faf60.svg",
+    "static/media/logo.svg": "/tiktok/static/media/logo.969b4f69324a2d286fcf7b5524d84503.svg",
+    "static/media/mute-icon.svg": "/tiktok/static/media/mute-icon.75fcd46506d6a8d6f561.svg",
+    "static/media/pause-icon.svg": "/tiktok/static/media/pause-icon.3f559180f48797f88997.svg",
+    "static/media/search.svg": "/tiktok/static/media/search.25de602faa94a14128b6680260900316.svg",
+    "static/media/not-mute-icon.svg": "/tiktok/static/media/not-mute-icon.507835e86c9f93a0ef01.svg",
+    "static/media/music.svg": "/tiktok/static/media/music.7576d62b1dd2b91edc6a.svg",
+    "static/media/play-icon.svg": "/tiktok/static/media/play-icon.6cac639f6c17dd78f42c.svg",
+    "index.html": "/tiktok/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.029a4d76.css",
+    "static/js/main.cba87a2a.js"
+  ]
+}
