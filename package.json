@@ -1,5 +1,6 @@
 {
     "name": "tiktok",
+    "homepage": "https://quocduy21-10.github.io/tiktok/",
     "version": "0.1.0",
     "private": true,
     "dependencies": {
@@ -16,6 +17,7 @@
         "axios": "^1.7.8",
         "classnames": "^2.5.1",
         "clsx": "^2.1.1",
+        "gh-pages": "^6.3.0",
         "lottie-react": "^2.4.1",
         "normalize.css": "^8.0.1",
         "react": "^18.3.1",
